@@ -1,0 +1,29 @@
+Error al conectar con la base de datos: ConnectionRefusedError [SequelizeConnectionRefusedError]: connect ECONNREFUSED 127.0.0.1:3308
+    at ConnectionManager.connect (/home/dbjahbvb/nodevenv/server/16/lib/node_modules/sequelize/lib/dialects/mysql/connection-manager.js:92:17)
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+    at async ConnectionManager._connect (/home/dbjahbvb/nodevenv/server/16/lib/node_modules/sequelize/lib/dialects/abstract/connection-manager.js:222:24)
+    at async /home/dbjahbvb/nodevenv/server/16/lib/node_modules/sequelize/lib/dialects/abstract/connection-manager.js:174:32
+    at async ConnectionManager.getConnection (/home/dbjahbvb/nodevenv/server/16/lib/node_modules/sequelize/lib/dialects/abstract/connection-manager.js:197:7)
+    at async /home/dbjahbvb/nodevenv/server/16/lib/node_modules/sequelize/lib/sequelize.js:305:26
+    at async MySQLQueryInterface.tableExists (/home/dbjahbvb/nodevenv/server/16/lib/node_modules/sequelize/lib/dialects/abstract/query-interface.js:102:17)
+    at async Function.sync (/home/dbjahbvb/nodevenv/server/16/lib/node_modules/sequelize/lib/model.js:939:21)
+    at async Sequelize.sync (/home/dbjahbvb/nodevenv/server/16/lib/node_modules/sequelize/lib/sequelize.js:377:9) {
+  parent: Error: connect ECONNREFUSED 127.0.0.1:3308
+      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1278:16) {
+    errno: -111,
+    code: 'ECONNREFUSED',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 3308,
+    fatal: true
+  },
+  original: Error: connect ECONNREFUSED 127.0.0.1:3308
+      at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1278:16) {
+    errno: -111,
+    code: 'ECONNREFUSED',
+    syscall: 'connect',
+    address: '127.0.0.1',
+    port: 3308,
+    fatal: true
+  }
+}

@@ -1,0 +1,94 @@
+const DatosPartido = require('../modelo/datosPartido');
+const Cambio = require('../modelo/cambio');
+const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
+
+// Crear datos de partido
+async function crearDatosPartido(req, res) {
+  try {
+    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
+
+    // Crear los datos de partido en la base de datos
+    const datosPartido = await DatosPartido.create(req.body);
+
+    // Registrar el cambio en la tabla Cambio
+    await Cambio.create({
+      tabla: 'datospartido',
+      accion: 'creacion',
+      partidario_dni: partidario_dni,
+    });
+
+    res.status(201).json(datosPartido);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al crear los datos de partido' });
+  }
+}
+
+// Actualizar datos de partido por el dni del partidario
+async function actualizarDatosPartido(req, res) {
+  try {
+    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
+    const { partidario_dni } = req.params;
+
+    // Actualizar los datos de partido en la base de datos
+    await DatosPartido.update(req.body, {
+      where: { partidario_dni },
+    });
+
+    // Registrar el cambio en la tabla Cambio
+    await Cambio.create({
+      tabla: 'datospartido',
+      accion: 'actualizacion',
+      partidario_dni: partidario_dni,
+    });
+
+    res.sendStatus(200);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al actualizar los datos de partido' });
+  }
+}
+
+// Eliminar datos de partido por el dni del partidario
+async function eliminarDatosPartido(req, res) {
+  try {
+    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
+    const { partidario_dni } = req.params;
+
+    // Eliminar los datos de partido de la base de datos
+    await DatosPartido.destroy({
+      where: { partidario_dni },
+    });
+
+    // Registrar el cambio en la tabla Cambio
+    await Cambio.create({
+      tabla: 'datospartido',
+      accion: 'eliminacion',
+      partidario_dni: partidario_dni,
+    });
+
+    res.sendStatus(200);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al eliminar los datos de partido' });
+  }
+}
+
+// Obtener todos los datos de partido
+async function obtenerDatosPartido(req, res) {
+  try {
+    const datosPartido = await DatosPartido.findAll();
+
+    res.status(200).json(datosPartido);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al obtener los datos de partido' });
+  }
+}
+
+module.exports = {
+  crearDatosPartido: [verificarToken, crearDatosPartido],
+  actualizarDatosPartido: [verificarToken, actualizarDatosPartido],
+  eliminarDatosPartido: [verificarToken, eliminarDatosPartido],
+  obtenerDatosPartido: [verificarToken, obtenerDatosPartido],
+};

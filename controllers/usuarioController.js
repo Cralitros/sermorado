@@ -1,0 +1,167 @@
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const Usuario = require('../modelo/usuario');
+const Cambio = require('../modelo/cambio');
+
+const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
+
+
+// Iniciar sesión
+async function iniciarSesion(req, res) {
+  try {
+    const { usuario, pass } = req.body;
+
+    console.log(req.body);
+    // Verificar si el usuario existe
+    const usuarioExistente = await Usuario.findOne({ where: { usuario } });
+    if (!usuarioExistente) {
+      return res.status(404).json({ mensaje: 'El usuario no existe' });
+    }
+
+    // Verificar la contraseña
+    const contraseniaValida = await bcrypt.compare(pass, usuarioExistente.pass);
+    if (!contraseniaValida) {
+      return res.status(401).json({ mensaje: 'Contraseña incorrecta' });
+    }
+
+    // Generar el token de autenticación
+    const token = jwt.sign({ id: usuarioExistente.id, usuario: usuarioExistente.usuario}, 'claveSecreta');
+
+    res.status(200).json({ token:token, dni:usuarioExistente.partidario_dni, rol:usuarioExistente.rol });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al iniciar sesión' });
+  }
+}
+
+// Crear un usuario
+async function crearUsuario(req, res) {
+  try {
+   // const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
+    const { usuario, pass, rol, partidario_dni } = req.body;
+
+    //console.log(req);
+    // Cifrar la contraseña
+    const hashedPassword = await bcrypt.hash(pass, 10);
+
+    // Crear el usuario en la base de datos
+    const nuevoUsuario = await Usuario.create({
+      usuario,
+      pass: hashedPassword,
+      rol,
+      partidario_dni,
+    });
+
+    console.log(nuevoUsuario);
+
+    // Registrar el cambio en la tabla Cambio
+    await Cambio.create({
+      tabla: 'usuario',
+      accion: 'creacion',
+      partidario_dni: partidario_dni,
+    });
+
+    res.status(201).json(nuevoUsuario);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al crear el usuario' });
+  }
+}
+
+// Actualizar un usuario por su partidario_dni
+async function actualizarUsuario(req, res) {
+  try {
+    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
+    const { partidario_dni } = req.params;
+    const { usuario, rol } = req.body;
+
+    // Actualizar el usuario en la base de datos
+    await Usuario.update(
+      { usuario, rol },
+      { where: { partidario_dni } }
+    );
+
+    // Registrar el cambio en la tabla Cambio
+    await Cambio.create({
+      tabla: 'usuario',
+      accion: 'actualizacion',
+      partidario_dni: partidario_dni,
+    });
+
+    res.sendStatus(200);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al actualizar el usuario' });
+  }
+}
+
+// Actualizar la contraseña de un usuario por su partidario_dni
+async function actualizarContraseniaUsuario(req, res) {
+  try {
+    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
+    const { partidario_dni } = req.params;
+    const { pass } = req.body;
+
+    // Cifrar la nueva contraseña
+    const hashedPassword = await bcrypt.hash(pass, 10);
+
+    // Actualizar la contraseña del usuario en la base de datos
+    await Usuario.update({ pass: hashedPassword }, { where: { partidario_dni } });
+
+    // Registrar el cambio en la tabla Cambio
+    await Cambio.create({
+      tabla: 'usuario',
+      accion: 'actualizacion_contraseña',
+      partidario_dni: partidario_dni,
+    });
+
+    res.sendStatus(200);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al actualizar la contraseña del usuario' });
+  }
+}
+
+// Eliminar un usuario por su partidario_dni
+async function eliminarUsuario(req, res) {
+  try {
+    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
+    const { partidario_dni } = req.params;
+
+    // Eliminar el usuario de la base de datos
+    await Usuario.destroy({ where: { partidario_dni } });
+
+    // Registrar el cambio en la tabla Cambio
+    await Cambio.create({
+      tabla: 'usuario',
+      accion: 'eliminacion',
+      partidario_dni: partidario_dni,
+    });
+
+    res.sendStatus(200);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al eliminar el usuario' });
+  }
+}
+
+// Obtener todos los usuarios
+async function obtenerUsuarios(req, res) {
+  try {
+    const usuarios = await Usuario.findAll();
+
+    res.status(200).json(usuarios);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al obtener los usuarios' });
+  }
+}
+
+module.exports = {
+  crearUsuario,
+  actualizarUsuario: [verificarToken, actualizarUsuario],
+  actualizarContraseniaUsuario: [verificarToken, actualizarContraseniaUsuario],
+  eliminarUsuario:[verificarToken, verificarAdmin, eliminarUsuario],
+  obtenerUsuarios: [verificarToken, verificarAdmin, obtenerUsuarios],
+  iniciarSesion,
+};
