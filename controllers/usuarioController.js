@@ -101,6 +101,9 @@ async function actualizarContraseniaUsuario(req, res) {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
     const { partidario_dni } = req.params;
     const { pass } = req.body;
+    console.log("partidario",partidario_dni);
+    console.log(req.body);
+    console.log("pass",pass);
 
     // Cifrar la nueva contraseña
     const hashedPassword = await bcrypt.hash(pass, 10);
@@ -115,8 +118,12 @@ async function actualizarContraseniaUsuario(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+   // const token = jwt.sign({ id: usuarioExistente.id, usuario: usuarioExistente.usuario}, 'claveSecreta');
+
+    console.log("aca");
+    res.status(200).json({mensaje:"correcto"});
   } catch (error) {
+    
     console.error(error);
     res.status(500).json({ mensaje: 'Error al actualizar la contraseña del usuario' });
   }
