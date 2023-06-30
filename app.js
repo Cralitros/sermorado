@@ -14,9 +14,7 @@ const rclavesegura = require('./routes/rclavesegura');
 const Modelos = require('./modelo/models');
 
 var corsOptions = {
-  origin: ["http://localhost:4200","http://192.168.1.12:4200",
-  "https://democraciamorada.com/","https://democraciamorada.com",
-  "https://democraciamorada.com/server","https://intranetmorada.com/","http://intranetmorada.com"]
+  origin: ["http://localhost:4200",]
 };
 
 
