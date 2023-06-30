@@ -14,7 +14,9 @@ const rclavesegura = require('./routes/rclavesegura');
 const Modelos = require('./modelo/models');
 
 var corsOptions = {
-  origin: ["http://localhost:4200",]
+  origin: ["http://localhost:4200","http://192.168.1.12:4200",
+  "https://democraciamorada.com/","https://democraciamorada.com",
+  "https://democraciamorada.com/server","https://intranetmorada.com/","http://intranetmorada.com"]
 };
 
 
@@ -29,10 +31,11 @@ sequelize.sync({ alter: true }) // Sincronizar los modelos con la base de datos 
   });
 
 // Agregar middleware para procesar el cuerpo de las solicitudes en formato JSON
-app.use(cors(corsOptions));
+
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
+app.use(cors(corsOptions));
 app.get("/server/", (req, res) => {
   console.log("conectado");
   res.json({ message: "Base de datos." });
