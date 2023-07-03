@@ -34,18 +34,18 @@ sequelize.sync({ alter: true }) // Sincronizar los modelos con la base de datos 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors(corsOptions));
-app.get("/server/", (req, res) => {
+app.get("/~mleedech/server/", (req, res) => {
   console.log("conectado");
   res.json({ message: "Base de datos." });
 });
 
 // Agregar las rutas
-app.use('/server/', rpartidario);
-app.use('/server/', rdatospatido);
-app.use('/server/', rnacimiento);
-app.use('/server/', rresidencia);
-app.use('/server/', rusuario);
-app.use('/server/', rclavesegura);
+app.use('/~mleedech/server/', rpartidario);
+app.use('/~mleedech/server/', rdatospatido);
+app.use('/~mleedech/server/', rnacimiento);
+app.use('/~mleedech/server/', rresidencia);
+app.use('/~mleedech/server/', rusuario);
+app.use('/~mleedech/server/', rclavesegura);
 
 
 const server = http.createServer(app);

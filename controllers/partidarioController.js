@@ -55,8 +55,10 @@ async function obtenerPartidarios(req, res) {
 // Buscar todos los partidarios
 async function obtenerPartidario(req, res) {
   try {
+
     const { dni } = req.params.dni;
-    const partidario = await Partidario.findOne({ where: { dni } });
+
+    const partidario = await Partidario.findOne({ where:   dni });
 
     res.status(200).json(partidario);
   } catch (error) {
