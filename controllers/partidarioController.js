@@ -10,7 +10,7 @@ async function crearPartidario(req, res) {
     const  {dni}  = req.body;
     console.log({dni});
     const existeparti = await Partidario.findOne({ where:  {dni} });
-    const partidario_dni={dni};
+    const partidario_dni=dni;
     //console.log(existeparti);
     if(existeparti){
       return res.status(201).json( `Existe el usuario con dni ${req.body.dni}`);
@@ -43,6 +43,7 @@ async function crearPartidario(req, res) {
       accion: 'creacion',
       partidario_dni: partidario_dni,
     });
+    console.log("fin data ");
 
     res.status(201).json(partidario);
   } catch (error) {

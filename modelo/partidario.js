@@ -28,7 +28,7 @@ const Partidario = sequelize.define('partidario', {
         allowNull: true
     },
     sexo: {
-        type: DataTypes.TINYINT,
+        type: DataTypes.STRING(20),
         allowNull: true
     },
     gradoinstruccion: {
