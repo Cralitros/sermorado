@@ -46,7 +46,6 @@ const Partidario = sequelize.define('partidario', {
     email: {
         type: DataTypes.STRING(100),
         allowNull: true,
-        unique: true
     },
     estadocivil: {
         type: DataTypes.STRING(100),
@@ -75,7 +74,7 @@ const Partidario = sequelize.define('partidario', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
-Partidario.addHook('afterCreate', async (partidario, options) => {
+/*Partidario.addHook('afterCreate', async (partidario, options) => {
     const usuarioResponsable = options.transaction.user; // Obtener el nombre del usuario desde la transacción
     await Cambio.create({
         tabla: 'partidario',
@@ -100,7 +99,7 @@ Partidario.addHook('afterDestroy', async (partidario, options) => {
         accion: 'eliminacion',
         usuario: usuarioResponsable,
     });
-});
+});*/
 
 Partidario.hasMany(Usuario, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
 Partidario.hasMany(Cambio, { foreignKey: 'partidario_dni', sourceKey: 'dni' });

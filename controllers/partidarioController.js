@@ -7,11 +7,19 @@ async function crearPartidario(req, res) {
   try {
 
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-
+    const  {dni}  = req.body;
+    console.log({dni});
+    const existeparti = await Partidario.findOne({ where:  {dni} });
+    const partidario_dni={dni};
+    //console.log(existeparti);
+    if(existeparti){
+      return res.status(201).json( `Existe el usuario con dni ${req.body.dni}`);
+    }
     // Obtener el último id registrado en la tabla partidario
     const ultimoPartidario = await Partidario.findOne({
       order: [['id', 'DESC']],
     });
+    console.log(ultimoPartidario);
 
     let nuevoId;
     if (ultimoPartidario) {
@@ -19,13 +27,16 @@ async function crearPartidario(req, res) {
     } else {
       nuevoId = 1;
     }
-
+    console.log("medio ");
     // Crear el partidario en la base de datos con el nuevo id
+    console.log(nuevoId);
+    console.log(req.body);
+    console.log("fin medio");
     const partidario = await Partidario.create({
       id: nuevoId,
       ...req.body,
     });
-
+    console.log("fin ");
     // Registrar el cambio en la tabla Cambio
     await Cambio.create({
       tabla: 'partidario',
@@ -35,8 +46,8 @@ async function crearPartidario(req, res) {
 
     res.status(201).json(partidario);
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ mensaje: 'Error al crear el partidario' });
+    const error2 = error.errors || [];
+    console.error(error2.length > 0 ? error2[0].message : error.message);
   }
 }
 
