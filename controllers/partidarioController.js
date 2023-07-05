@@ -134,10 +134,39 @@ async function eliminarPartidario(req, res) {
   }
 }
 
+// Eliminar un partidario por su DNI
+async function cargarImagenPartidario(req, res) {
+  try {
+    console.log("*********************************");
+    console.log(req.body);
+    const imageBlob  = req.body.image;
+    console.log(req.body.dni );
+    // Find the image record based on the 'dni' value
+    const image = await Partidario.findOne({ where: { dni: req.body.dni } });
+   
+    console.log("*********************************2222222");
+    if (image) {
+      // Update the 'image_data' field with the new image data
+      await image.update({ foto: imageBlob  });
+
+      res.status(200).json({ message: 'La imagen fue actualizada' });
+    } else {
+      res.status(404).json({ error: 'Imagen no encontrada' });
+    } 
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'no se pudo cargar la imagen' });
+    
+  }
+}
+
+
 module.exports = {
   crearPartidario: [verificarToken, crearPartidario],
   obtenerPartidarios: [verificarToken, obtenerPartidarios],
   obtenerPartidario: [verificarToken, obtenerPartidario],
   actualizarPartidario: [verificarToken, actualizarPartidario],
+  cargarImagenPartidario: [verificarToken, cargarImagenPartidario],
   eliminarPartidario: [verificarToken, eliminarPartidario],
 };

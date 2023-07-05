@@ -14,6 +14,10 @@ router.get('/partidario', partidarioController.obtenerPartidarios);
 // Ruta para actualizar un partidario por su DNI
 router.put('/partidario/:dni', partidarioController.actualizarPartidario);
 
+// Ruta para actualizar imagen de un partidario por su DNI 
+router.put('/partidario/imagen/uploadimage', partidarioController.cargarImagenPartidario);
+
+
 // Ruta para eliminar un partidario por su DNI
 router.delete('/partidario/:dni', partidarioController.eliminarPartidario);
 

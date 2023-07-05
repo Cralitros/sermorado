@@ -5,8 +5,9 @@ const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion
 // Crear datos de partido
 async function crearDatosPartido(req, res) {
   try {
+    console.log(req.body);
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-
+    let partidario_dni=req.body.partidario_dni
     // Crear los datos de partido en la base de datos
     const datosPartido = await DatosPartido.create(req.body);
 

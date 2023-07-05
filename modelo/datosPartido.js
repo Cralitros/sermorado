@@ -32,7 +32,7 @@ const DatosPartido = sequelize.define('datospartido', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
-DatosPartido.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
+/*DatosPartido.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
 
 DatosPartido.addHook('afterCreate', async (datosPartido, options) => {
     const usuarioResponsable = options.transaction.user; // Obtener el nombre del usuario desde la transacción
@@ -59,6 +59,6 @@ DatosPartido.addHook('afterDestroy', async (datosPartido, options) => {
         accion: 'eliminacion',
         usuario: usuarioResponsable,
     });
-});
+});*/
 
 module.exports = DatosPartido;

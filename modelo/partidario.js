@@ -2,6 +2,7 @@ const {DataTypes,Model} = require('sequelize');
 const sequelize = require('../db/database');
 const Cambio = require('./cambio');
 const Usuario = require('./usuario');
+const datosPartido= require('./datosPartido')
 
 
 const Partidario = sequelize.define('partidario', {
@@ -103,4 +104,5 @@ Partidario.addHook('afterDestroy', async (partidario, options) => {
 
 Partidario.hasMany(Usuario, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
 Partidario.hasMany(Cambio, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+Partidario.hasMany(datosPartido, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
 module.exports = Partidario;
