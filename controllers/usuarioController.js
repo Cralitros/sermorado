@@ -11,9 +11,11 @@ async function iniciarSesion(req, res) {
   try {
     const { usuario, pass } = req.body;
 
+    console.log("inicio sesion");
     console.log(req.body);
     // Verificar si el usuario existe
     const usuarioExistente = await Usuario.findOne({ where: { usuario } });
+    console.log(usuarioExistente);
     if (!usuarioExistente) {
       return res.status(404).json({ mensaje: 'El usuario no existe' });
     }

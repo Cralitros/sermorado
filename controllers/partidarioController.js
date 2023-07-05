@@ -55,7 +55,7 @@ async function crearPartidario(req, res) {
 // Buscar todos los partidarios
 async function obtenerPartidarios(req, res) {
   try {
-    const partidarios = await Partidario.findAll();
+    const partidarios = await Partidario.findAll( {order: [['id', 'DESC']]} );
 
     res.status(200).json(partidarios);
   } catch (error) {
@@ -68,9 +68,14 @@ async function obtenerPartidarios(req, res) {
 async function obtenerPartidario(req, res) {
   try {
 
-    const { dni } = req.params.dni;
-
-    const partidario = await Partidario.findOne({ where:   dni });
+    const  dni  = req.params.dni;
+    console.log(req.params.dni);
+    console.log("partidario");
+    console.log(dni);
+    console.log({dni});
+    
+    const partidario = await Partidario.findOne({ where:   {dni} });
+    console.log(partidario);
 
     res.status(200).json(partidario);
   } catch (error) {
