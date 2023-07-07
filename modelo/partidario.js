@@ -53,7 +53,7 @@ const Partidario = sequelize.define('partidario', {
         allowNull: true
     },
     foto: {
-        type: DataTypes.STRING,
+        type: DataTypes.TEXT('long'),
         allowNull: true
     },
     facebook: {
