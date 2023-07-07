@@ -1,6 +1,7 @@
 const express = require('express');
 const app = express();
 const cors = require("cors");
+const bodyParser = require('body-parser');
 const sequelize = require('./db/database');
 var http = require('http');
 
@@ -31,8 +32,10 @@ sequelize.sync({ alter: true }) // Sincronizar los modelos con la base de datos 
 // Agregar middleware para procesar el cuerpo de las solicitudes en formato JSON
 
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+/*app.use(express.json());
+app.use(express.urlencoded({ extended: true }));*/
+app.use(bodyParser.json({ limit: '10mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cors(corsOptions));
 app.get("/server/", (req, res) => {
   console.log("conectado");
