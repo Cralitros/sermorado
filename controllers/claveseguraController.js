@@ -52,7 +52,7 @@ async function actualizarClaveSegura(req, res) {
 async function eliminarClaveSegura(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { partidario_dni } = req.params;
+    const  partidario_dni = req.params.dni;
 
     // Eliminar la clave segura de la base de datos
     await ClaveSegura.destroy({
@@ -66,7 +66,7 @@ async function eliminarClaveSegura(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+    res.status(500).json({ mensaje: 'Registro eliminado' });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al eliminar la clave segura' });

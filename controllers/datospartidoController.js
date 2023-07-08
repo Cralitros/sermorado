@@ -29,7 +29,8 @@ async function crearDatosPartido(req, res) {
 async function actualizarDatosPartido(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { partidario_dni } = req.params;
+    const  partidario_dni  = req.params.dni;
+
 
     // Actualizar los datos de partido en la base de datos
     await DatosPartido.update(req.body, {
@@ -43,7 +44,7 @@ async function actualizarDatosPartido(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+    res.status(200).json({ mensaje: 'Datos partidario actualizado correctamente' });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al actualizar los datos de partido' });
@@ -54,7 +55,7 @@ async function actualizarDatosPartido(req, res) {
 async function eliminarDatosPartido(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { partidario_dni } = req.params;
+    const  partidario_dni  = req.params.dni;
 
     // Eliminar los datos de partido de la base de datos
     await DatosPartido.destroy({
@@ -68,7 +69,7 @@ async function eliminarDatosPartido(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+    res.status(200).json({ mensaje: 'Datos partidario eliminado correctamente' });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al eliminar los datos de partido' });
@@ -87,9 +88,24 @@ async function obtenerDatosPartido(req, res) {
   }
 }
 
+// Obtener todos los datos de partido por dni
+async function obtenerDatosPartidoDNI(req, res) {
+  try {
+    const  partidario_dni  = req.params.partidario_dni;
+    //const datosPartido = await DatosPartido.findAll();
+    const datosPartido = await DatosPartido.findOne({ where: { partidario_dni } });
+
+    res.status(200).json(datosPartido);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al obtener los datos de partido' });
+  }
+}
+
 module.exports = {
   crearDatosPartido: [verificarToken, crearDatosPartido],
   actualizarDatosPartido: [verificarToken, actualizarDatosPartido],
   eliminarDatosPartido: [verificarToken, eliminarDatosPartido],
   obtenerDatosPartido: [verificarToken, obtenerDatosPartido],
+  obtenerDatosPartidoDNI:[verificarToken, obtenerDatosPartidoDNI],
 };

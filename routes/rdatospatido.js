@@ -8,6 +8,9 @@ router.post('/datapartido', dataPartidoController.crearDatosPartido);
 // Ruta para obtener todos los partidarios
 router.get('/datapartido', dataPartidoController.obtenerDatosPartido);
 
+// Ruta para obtener todos los partidarios por dni
+router.get('/datapartido/:partidario_dni', dataPartidoController.obtenerDatosPartidoDNI);
+
 // Ruta para actualizar un partidario por su DNI
 router.put('/datapartido/:dni', dataPartidoController.actualizarDatosPartido);
 

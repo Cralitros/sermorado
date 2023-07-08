@@ -78,14 +78,23 @@ async function crearUsuario(req, res) {
 // Actualizar un usuario por su partidario_dni
 async function actualizarUsuario(req, res) {
   try {
+    const { usuario, pass, rol, partidario_dni } = req.body;
+    const hashedPassword = await bcrypt.hash(pass, 10);
+
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { partidario_dni } = req.params;
-    const { usuario, rol } = req.body;
+    //const partidario_dni  = req.params.partidario_dni;
+   // const { usuario, rol } = req.body;
 
     // Actualizar el usuario en la base de datos
     await Usuario.update(
-      { usuario, rol },
-      { where: { partidario_dni } }
+      {
+        usuario,
+        pass: hashedPassword,
+        rol,
+        partidario_dni,
+      },{
+         where: { partidario_dni } 
+      }
     );
 
     // Registrar el cambio en la tabla Cambio
@@ -95,7 +104,7 @@ async function actualizarUsuario(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+    res.status(200).json("Usuario actualizado");
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al actualizar el usuario' });
@@ -140,7 +149,7 @@ async function actualizarContraseniaUsuario(req, res) {
 async function eliminarUsuario(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { partidario_dni } = req.params;
+    const  partidario_dni  = req.params.dni;
 
     // Eliminar el usuario de la base de datos
     await Usuario.destroy({ where: { partidario_dni } });
@@ -152,7 +161,7 @@ async function eliminarUsuario(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+    res.status(200).json({ mensaje: 'Registro eliminado' });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al eliminar el usuario' });
@@ -171,11 +180,27 @@ async function obtenerUsuarios(req, res) {
   }
 }
 
+// Obtener usuario por dni
+async function obtenerUsuario(req, res) {
+  try {
+
+    const partidario_dni  = req.params.partidario_dni;
+    const usuarioExistente = await Usuario.findOne({ where: { partidario_dni } });
+    
+
+    res.status(200).json(usuarioExistente);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al obtener los usuarios' });
+  }
+}
+
 module.exports = {
   crearUsuario,
   actualizarUsuario: [verificarToken, actualizarUsuario],
   actualizarContraseniaUsuario: [verificarToken, actualizarContraseniaUsuario],
   eliminarUsuario:[verificarToken, verificarAdmin, eliminarUsuario],
   obtenerUsuarios: [verificarToken, verificarAdmin, obtenerUsuarios],
+  obtenerUsuario: [verificarToken, obtenerUsuario],
   iniciarSesion,
 };

@@ -12,6 +12,9 @@ router.post('/usuario/login', usuarioController.iniciarSesion);
 // Ruta para obtener todos los usuarios (requiere autenticación y permisos de administrador)
 router.get('/usuario', usuarioController.obtenerUsuarios);
 
+// Ruta para obtener usuarios por dni (requiere autenticación y permisos de administrador)
+router.get('/usuario/:partidario_dni', usuarioController.obtenerUsuario);
+
 // Ruta para actualizar un usuario por su partidario_dni (requiere autenticación)
 router.put('/usuario/:partidario_dni', usuarioController.actualizarUsuario);
 

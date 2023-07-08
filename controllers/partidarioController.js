@@ -116,7 +116,7 @@ async function actualizarPartidario(req, res) {
 async function eliminarPartidario(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { dni } = req.params;
+    const  dni  = req.params.dni;
 
     // Eliminar el partidario de la base de datos
     await Partidario.destroy({
@@ -127,10 +127,10 @@ async function eliminarPartidario(req, res) {
     await Cambio.create({
       tabla: 'partidario',
       accion: 'eliminacion',
-      partidario_dni: partidario_dni,
+      partidario_dni: dni,
     });
 
-    res.sendStatus(200);
+    res.status(200).json({ mensaje: 'Registro eliminado' });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al eliminar el partidario' });

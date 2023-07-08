@@ -55,7 +55,7 @@ async function actualizarResidencia(req, res) {
 async function eliminarResidencia(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { partidario_dni } = req.params;
+    const  partidario_dni  = req.params.dni;
 
     // Eliminar el registro de residencia de la base de datos
     await Residencia.destroy({
@@ -69,7 +69,7 @@ async function eliminarResidencia(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+    res.status(200).json({ mensaje: 'Registro eliminado' });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al eliminar el registro de residencia' });

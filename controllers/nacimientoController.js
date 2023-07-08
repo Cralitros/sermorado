@@ -53,7 +53,7 @@ async function actualizarNacimiento(req, res) {
 async function eliminarNacimiento(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { partidario_dni } = req.params;
+    const  partidario_dni  = req.params.dni;
 
     // Eliminar el registro de nacimiento de la base de datos
     await Nacimiento.destroy({
@@ -67,7 +67,7 @@ async function eliminarNacimiento(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+    res.status(200).json({ mensaje: 'Registro de nacimiento eliminado' });;
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al eliminar el registro de nacimiento' });
