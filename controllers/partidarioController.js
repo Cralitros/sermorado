@@ -137,14 +137,12 @@ async function eliminarPartidario(req, res) {
 // Eliminar un partidario por su DNI
 async function cargarImagenPartidario(req, res) {
   try {
-    console.log("*********************************");
-    console.log(req.body);
     const imageBlob  = req.body.image;
-    console.log(req.body.dni );
+    
     // Find the image record based on the 'dni' value
     const image = await Partidario.findOne({ where: { dni: req.body.dni } });
    
-    console.log("*********************************2222222");
+   
     if (image) {
       // Update the 'image_data' field with the new image data
       await image.update({ foto: imageBlob  });

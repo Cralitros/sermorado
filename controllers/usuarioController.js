@@ -41,6 +41,11 @@ async function crearUsuario(req, res) {
   try {
    // const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
     const { usuario, pass, rol, partidario_dni } = req.body;
+    console.log(req.body);
+    /*const pass=req.body.pass;
+    const usuario=req.body.usuario;
+    const rol=req.body.rol;
+    const partidario_dni=req.body.partidario_dni;*/
 
     //console.log(req);
     // Cifrar la contraseña
