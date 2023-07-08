@@ -88,8 +88,11 @@ async function obtenerPartidario(req, res) {
 async function actualizarPartidario(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const { dni } = req.params;
+    console.log(req.params.dni);
+    const partidario_dni  =  req.params.dni;
+    const dni=partidario_dni;
 
+    
     // Actualizar el partidario en la base de datos
     await Partidario.update(req.body, {
       where: { dni },
@@ -102,7 +105,7 @@ async function actualizarPartidario(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.sendStatus(200);
+    res.status(200).json({ mensaje: 'Actualizado correctamente' });
   } catch (error) {
     console.error(error);
     res.status(500).json({ mensaje: 'Error al actualizar el partidario' });
