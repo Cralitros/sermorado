@@ -33,7 +33,7 @@ const Nacimiento = sequelize.define('nacimiento', {
 });
 
 // Definir la relación con la tabla 'partidario'
-Nacimiento.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
+/*Nacimiento.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
 
 Nacimiento.addHook('afterCreate', async (nacimiento, options) => {
     const usuarioResponsable = options.transaction.user; // Obtener el nombre del usuario desde la transacción
@@ -60,6 +60,6 @@ Nacimiento.addHook('afterDestroy', async (nacimiento, options) => {
         accion: 'eliminacion',
         usuario: usuarioResponsable,
     });
-});
+});*/
 
 module.exports = Nacimiento;

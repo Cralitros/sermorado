@@ -42,7 +42,7 @@ const Residencia = sequelize.define('residencia', {
 })
 
 
-Residencia.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
+/*Residencia.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
 
 Residencia.addHook('afterCreate', async (residencia, options) => {
     const usuarioResponsable = options.transaction.user; // Obtener el nombre del usuario desde la transacción
@@ -69,6 +69,6 @@ Residencia.addHook('afterDestroy', async (residencia, options) => {
         accion: 'eliminacion',
         usuario: usuarioResponsable,
     });
-});
+});*/
 
 module.exports = Residencia;

@@ -24,7 +24,7 @@ const ClaveSegura = sequelize.define('claveSegura', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
-ClaveSegura.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
+/*ClaveSegura.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
 
 ClaveSegura.addHook('afterCreate', async (claveSegura, options) => {
     const usuarioResponsable = options.transaction.user; // Obtener el nombre del usuario desde la transacción
@@ -51,6 +51,6 @@ ClaveSegura.addHook('afterDestroy', async (claveSegura, options) => {
         accion: 'eliminacion',
         usuario: usuarioResponsable,
     });
-});
+});*/
 
 module.exports = ClaveSegura;

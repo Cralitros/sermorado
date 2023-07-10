@@ -2,7 +2,11 @@ const {DataTypes,Model} = require('sequelize');
 const sequelize = require('../db/database');
 const Cambio = require('./cambio');
 const Usuario = require('./usuario');
-const datosPartido= require('./datosPartido')
+const claveSegura = require('../modelo/claveSegura');
+const datosPartido = require('../modelo/datosPartido');
+const nacimiento = require('../modelo/nacimiento');
+const residencia = require('../modelo/residencia');
+
 
 
 const Partidario = sequelize.define('partidario', {
@@ -53,7 +57,7 @@ const Partidario = sequelize.define('partidario', {
         allowNull: true
     },
     foto: {
-        type: DataTypes.TEXT('long'),
+        type: DataTypes.BLOB('long'),
         allowNull: true
     },
     facebook: {
@@ -101,8 +105,16 @@ Partidario.addHook('afterDestroy', async (partidario, options) => {
         usuario: usuarioResponsable,
     });
 });*/
-
+    /*  claveSegura 
+datosPartido
+nacimiento 
+residencia 
+usuario */
 Partidario.hasMany(Usuario, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
 Partidario.hasMany(Cambio, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
 Partidario.hasMany(datosPartido, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+Partidario.hasMany(claveSegura, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+Partidario.hasMany(nacimiento, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+Partidario.hasMany(residencia, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+
 module.exports = Partidario;
