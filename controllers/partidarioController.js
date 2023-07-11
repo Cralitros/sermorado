@@ -63,7 +63,12 @@ async function crearPartidario(req, res) {
 // Buscar todos los partidarios
 async function obtenerPartidarios(req, res) {
   try {
-    const partidarios = await Partidario.findAll( {order: [['id', 'DESC']]} );
+    const partidarios = await Partidario.findAll( 
+      {
+        attributes: { exclude: ['foto'] },
+        order: [['id', 'DESC']]
+      } 
+      );
 
     res.status(200).json(partidarios);
   } catch (error) {
@@ -139,13 +144,14 @@ async function eliminarPartidario(req, res) {
 }
 
 // Eliminar un partidario por su DNI
-/*async function cargarImagenPartidario(req, res) {
+async function cargarImagenPartidario(req, res) {
   try {
     const imageBlob  = req.body.image;
-    
+    console.log("llego imagen");
     // Find the image record based on the 'dni' value
     const image = await Partidario.findOne({ where: { dni: req.body.dni } });
-   
+    console.log("salio imagen");
+    console.log(image);
    
     if (image) {
       // Update the 'image_data' field with the new image data
@@ -157,12 +163,13 @@ async function eliminarPartidario(req, res) {
     } 
 
   } catch (error) {
+    console.log(error);
     res.status(500).json({ mensaje: 'no se pudo cargar la imagen' });
     
   }
-}*/
+}
 
-async function cargarImagenPartidario(req, res) {
+/*async function cargarImagenPartidario(req, res) {
   try {
     const imageBase64 = req.body.image;
     console.log(imageBase64.split(';')[1]);
@@ -204,30 +211,21 @@ async function cargarImagenPartidario(req, res) {
   } catch (error) {
     res.status(500).json({ mensaje: 'No se pudo cargar la imagen' });
   }
-}
+}*/
 
 async function obtenerImagenPartidario(req, res) {
   try {
-    // Find the image record based on the 'dni' value
-    const image = await Partidario.findOne({ where: { dni: req.body.dni } });
-
-    if (image) {
-      // Obtain the Blob from the 'foto' field
-      const blob = image.foto;
-
-      // Read the Blob as Base64
-      const reader = new FileReader();
-      reader.onloadend = function () {
-        const base64String = reader.result;
-        res.status(200).json({ image: base64String });
-      };
-      reader.readAsDataURL(blob);
-    } else {
-      res.status(404).json({ error: 'Imagen no encontrada' });
-    }
-
+    const  dni  = req.params.dni;
+    console.log(dni);
+    const partidario = await Partidario.findOne({ 
+      attributes: ['foto'] ,
+      where:   {dni}
+    });
+    //nombres, apellidos, dni, celular, sexo, gradoinstruccion,ocupacion,profesion,email,estadocivil,facebook,twitter,tiktok
+    res.status(200).json(partidario);
   } catch (error) {
-    res.status(500).json({ mensaje: 'No se pudo obtener la imagen' });
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al obtener los partidarios' });
   }
 }
 

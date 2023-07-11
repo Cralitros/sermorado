@@ -34,8 +34,8 @@ sequelize.sync({ alter: true }) // Sincronizar los modelos con la base de datos 
 
 /*app.use(express.json());
 app.use(express.urlencoded({ extended: true }));*/
-app.use(bodyParser.json({ limit: '10mb' }));
-app.use(bodyParser.urlencoded({ extended: true, limit: '10mb' }));
+app.use(bodyParser.json({ limit: '50mb' }));
+app.use(bodyParser.urlencoded({ extended: true, limit: '50mb' }));
 app.use(cors(corsOptions));
 app.get("/server/", (req, res) => {
   console.log("conectado");
