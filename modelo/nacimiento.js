@@ -25,6 +25,10 @@ const Nacimiento = sequelize.define('nacimiento', {
         type: DataTypes.STRING(45),
         allowNull: true,
     },
+    partidario_dni: {
+        type: DataTypes.STRING(8),
+        allowNull: false,
+    },
 }, {
     tableName: 'nacimiento',
     timestamps: true, // Agregar timestamps

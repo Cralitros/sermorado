@@ -8,6 +8,9 @@ router.post('/residencia', residenciaController.crearResidencia);
 // Ruta para obtener todos los partidarios
 router.get('/residencia', residenciaController.obtenerResidencias);
 
+// Ruta para obtener todos los partidarios
+router.get('/residencia/:partidario_dni', residenciaController.obtenerresidenciaDNI);
+
 // Ruta para actualizar un partidario por su DNI
 router.put('/residencia/:dni', residenciaController.actualizarResidencia);
 

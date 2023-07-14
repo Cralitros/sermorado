@@ -12,6 +12,11 @@ const rresidencia = require('./routes/rresidencia');
 const rusuario = require('./routes/rusuario');
 const rclavesegura = require('./routes/rclavesegura');
 
+const rdepartamento= require('./routes/rdepartamento');
+const rprovincia=require('./routes/rprovincia');
+const rdistrito=require('./routes/rdistrito');
+
+
 const Modelos = require('./modelo/models');
 
 var corsOptions = {
@@ -49,6 +54,10 @@ app.use('/server/', rnacimiento);
 app.use('/server/', rresidencia);
 app.use('/server/', rusuario);
 app.use('/server/', rclavesegura);
+app.use('/server/', rdepartamento);
+app.use('/server/', rprovincia);
+app.use('/server/', rdistrito);
+
 
 
 const server = http.createServer(app);

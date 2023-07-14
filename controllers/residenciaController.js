@@ -88,9 +88,24 @@ async function obtenerResidencias(req, res) {
   }
 }
 
+// Obtener todos los nacimiento por dni
+async function obtenerresidenciaDNI(req, res) {
+  try {
+    const  partidario_dni  = req.params.partidario_dni;
+    //const datosPartido = await DatosPartido.findAll();
+    const datosPartido = await Residencia.findOne({ where: { partidario_dni } });
+
+    res.status(200).json(datosPartido);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al obtener los datos de partido' });
+  }
+}
+
 module.exports = {
   crearResidencia: [verificarToken, crearResidencia],
   actualizarResidencia: [verificarToken, actualizarResidencia],
   eliminarResidencia: [verificarToken, eliminarResidencia],
   obtenerResidencias: [verificarToken, obtenerResidencias],
+  obtenerresidenciaDNI: [verificarToken, obtenerresidenciaDNI],
 };
