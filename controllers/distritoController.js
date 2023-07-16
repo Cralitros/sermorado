@@ -1,5 +1,6 @@
 const Distrito = require('../modelo/distrito');
 const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
+const Provincia = require('../modelo/provincia');
 
 // Crear un registro de distrito
 async function crearDistrito(req, res) {
@@ -48,7 +49,7 @@ async function eliminarDistrito(req, res) {
 // Obtener todos los registros de departamento
 async function obtenerDistrito(req, res) {
   try {
-    const distrito = await Distrito.findAll();
+    const distrito = await Distrito.findAll({ include: Provincia });
     res.status(200).json(distrito);
   } catch (error) {
     res.status(500).json({ mensaje: 'Error al obtener los registros de distrito' });

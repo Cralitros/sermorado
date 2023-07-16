@@ -1,6 +1,7 @@
 const {DataTypes} = require('sequelize');
 const sequelize = require('../db/database');
-const Distrito = require('./distrito');
+const Distrito = require('../modelo/distrito');
+
 
 const Provincia = sequelize.define('provincia', {
     id: {
@@ -28,5 +29,8 @@ const Provincia = sequelize.define('provincia', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
-Provincia.hasMany(Distrito, { foreignKey: 'provincia_id', sourceKey: 'id' });
+Distrito.belongsTo(Provincia, { foreignKey: 'provincia_id' });
+Provincia.hasMany(Distrito, { foreignKey: 'provincia_id' });
+
+//Provincia.hasMany(Distrito, { foreignKey: 'provincia_id', sourceKey: 'id' });
 module.exports = Provincia;

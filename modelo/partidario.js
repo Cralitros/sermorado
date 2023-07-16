@@ -110,11 +110,39 @@ datosPartido
 nacimiento 
 residencia 
 usuario */
+/*
 Partidario.hasMany(Usuario, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
 Partidario.hasMany(Cambio, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+Cambio.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
 Partidario.hasMany(datosPartido, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+datosPartido.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
 Partidario.hasMany(claveSegura, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+claveSegura.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
 Partidario.hasMany(nacimiento, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+nacimiento.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
 Partidario.hasMany(residencia, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
+residencia.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+*/
+Partidario.hasMany(Usuario, { foreignKey: 'partidario_dni'});
+Usuario.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
+Partidario.hasMany(Cambio, { foreignKey: 'partidario_dni' });
+Cambio.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
+Partidario.hasMany(datosPartido, { foreignKey: 'partidario_dni' });
+datosPartido.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
+Partidario.hasMany(claveSegura, { foreignKey: 'partidario_dni'});
+claveSegura.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
+Partidario.hasMany(nacimiento, { foreignKey: 'partidario_dni' });
+nacimiento.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+
+Partidario.hasMany(residencia, { foreignKey: 'partidario_dni' });
+residencia.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
 
 module.exports = Partidario;

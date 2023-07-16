@@ -9,6 +9,8 @@ const usuario = require('../modelo/usuario');
 
 const Cambio = require('../modelo/cambio');
 const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
+const Provincia = require('../modelo/provincia');
+const Usuario = require('../modelo/usuario');
 
 // Crear un partidario
 async function crearPartidario(req, res) {
@@ -82,8 +84,9 @@ async function obtenerPartidario(req, res) {
   try {
     const  dni  = req.params.dni;
     const partidario = await Partidario.findOne({ 
-      where:   {dni}
-    });
+       where:   {dni} 
+       
+      });
     //nombres, apellidos, dni, celular, sexo, gradoinstruccion,ocupacion,profesion,email,estadocivil,facebook,twitter,tiktok
     res.status(200).json(partidario);
   } catch (error) {

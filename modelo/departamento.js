@@ -24,6 +24,8 @@ const Departamento = sequelize.define('departamento', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
-Departamento.hasMany(Provincia, { foreignKey: 'departamento_id', sourceKey: 'id' });
+Provincia.belongsTo(Departamento, { foreignKey: 'departamento_id' });
+Departamento.hasMany(Provincia, { foreignKey: 'departamento_id' });
+//Departamento.hasMany(Provincia, { foreignKey: 'departamento_id', sourceKey: 'id' });
 
 module.exports = Departamento;

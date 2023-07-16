@@ -1,5 +1,6 @@
 const {DataTypes} = require('sequelize');
 const sequelize = require('../db/database');
+const Pro = require('../modelo/provincia');
 
 const Distrito = sequelize.define('distrito', {
     id: {
