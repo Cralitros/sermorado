@@ -68,6 +68,7 @@ async function obtenerPartidarios(req, res) {
     const partidarios = await Partidario.findAll( 
       {
         attributes: { exclude: ['foto'] },
+        include: [datosPartido,nacimiento,residencia],
         order: [['id', 'DESC']]
       } 
       );
@@ -84,8 +85,8 @@ async function obtenerPartidario(req, res) {
   try {
     const  dni  = req.params.dni;
     const partidario = await Partidario.findOne({ 
-       where:   {dni} 
-       
+       where:   {dni} ,
+       include: [datosPartido,nacimiento,residencia]
       });
     //nombres, apellidos, dni, celular, sexo, gradoinstruccion,ocupacion,profesion,email,estadocivil,facebook,twitter,tiktok
     res.status(200).json(partidario);
@@ -129,6 +130,7 @@ async function eliminarPartidario(req, res) {
     const  dni  = req.params.dni;
 
     // Eliminar registros relacionados en otras tablas
+    await Cambio.destroy({ where: { partidario_dni: dni } });
     await claveSegura.destroy({ where: { partidario_dni: dni } });
     await datosPartido.destroy({ where: { partidario_dni: dni } });
     await nacimiento.destroy({ where: { partidario_dni: dni } });

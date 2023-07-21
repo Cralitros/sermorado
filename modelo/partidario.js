@@ -79,32 +79,7 @@ const Partidario = sequelize.define('partidario', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
-/*Partidario.addHook('afterCreate', async (partidario, options) => {
-    const usuarioResponsable = options.transaction.user; // Obtener el nombre del usuario desde la transacción
-    await Cambio.create({
-        tabla: 'partidario',
-        accion: 'creacion',
-        usuario: usuarioResponsable,
-    });
-});
 
-Partidario.addHook('afterUpdate', async (partidario, options) => {
-    const usuarioResponsable = options.transaction.user; // Obtener el nombre del usuario desde la transacción
-    await Cambio.create({
-        tabla: 'partidario',
-        accion: 'actualizacion',
-        usuario: usuarioResponsable,
-    });
-});
-
-Partidario.addHook('afterDestroy', async (partidario, options) => {
-    const usuarioResponsable = options.transaction.user; // Obtener el nombre del usuario desde la transacción
-    await Cambio.create({
-        tabla: 'partidario',
-        accion: 'eliminacion',
-        usuario: usuarioResponsable,
-    });
-});*/
     /*  claveSegura 
 datosPartido
 nacimiento 
@@ -127,22 +102,23 @@ nacimiento.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
 Partidario.hasMany(residencia, { foreignKey: 'partidario_dni', sourceKey: 'dni' });
 residencia.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
 */
-Partidario.hasMany(Usuario, { foreignKey: 'partidario_dni'});
+
 Usuario.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+Partidario.hasMany(Usuario, { foreignKey: 'partidario_dni'});
 
-Partidario.hasMany(Cambio, { foreignKey: 'partidario_dni' });
 Cambio.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+Partidario.hasMany(Cambio, { foreignKey: 'partidario_dni' });
 
-Partidario.hasMany(datosPartido, { foreignKey: 'partidario_dni' });
 datosPartido.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+Partidario.hasMany(datosPartido, { foreignKey: 'partidario_dni' });
 
-Partidario.hasMany(claveSegura, { foreignKey: 'partidario_dni'});
 claveSegura.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+Partidario.hasMany(claveSegura, { foreignKey: 'partidario_dni'});
 
-Partidario.hasMany(nacimiento, { foreignKey: 'partidario_dni' });
 nacimiento.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+Partidario.hasMany(nacimiento, { foreignKey: 'partidario_dni' });
 
-Partidario.hasMany(residencia, { foreignKey: 'partidario_dni' });
 residencia.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+Partidario.hasMany(residencia, { foreignKey: 'partidario_dni' });
 
 module.exports = Partidario;
