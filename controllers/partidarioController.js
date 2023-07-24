@@ -119,13 +119,17 @@ async function obtenerPartidariosFiltro(req, res) {
     var partidarios = "";
     if (!valor) {
       partidarios = await Partidario.findAll({
-        attributes: {campo},
+        attributes: [campo],
+        group: [campo],
         order: [
           ['id', 'DESC']
         ],
+        raw: true, 
         distinct: true // Agregamos esta opción para eliminar duplicados
       });
+      console.log(partidarios);
       console.log("**************333*");
+      
       res.status(200).json(partidarios);
       
     } else {
