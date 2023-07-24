@@ -4,11 +4,15 @@ const datosPartido = require('../modelo/datosPartido');
 const nacimiento = require('../modelo/nacimiento');
 const residencia = require('../modelo/residencia');
 const usuario = require('../modelo/usuario');
+const { Op } = require('sequelize');
 
 
 
 const Cambio = require('../modelo/cambio');
-const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
+const {
+  verificarToken,
+  verificarAdmin
+} = require('../middlewares/autenticacion');
 const Provincia = require('../modelo/provincia');
 const Usuario = require('../modelo/usuario');
 
@@ -16,18 +20,30 @@ const Usuario = require('../modelo/usuario');
 async function crearPartidario(req, res) {
   try {
 
-    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const  {dni}  = req.body;
-    console.log({dni});
-    const existeparti = await Partidario.findOne({ where:  {dni} });
-    const partidario_dni=dni;
+    const {
+      usuarioResponsable
+    } = req; // Obtener el nombre del usuario desde la solicitud
+    const {
+      dni
+    } = req.body;
+    console.log({
+      dni
+    });
+    const existeparti = await Partidario.findOne({
+      where: {
+        dni
+      }
+    });
+    const partidario_dni = dni;
     //console.log(existeparti);
-    if(existeparti){
-      return res.status(201).json( `Existe el usuario con dni ${req.body.dni}`);
+    if (existeparti) {
+      return res.status(201).json(`Existe el usuario con dni ${req.body.dni}`);
     }
     // Obtener el último id registrado en la tabla partidario
     const ultimoPartidario = await Partidario.findOne({
-      order: [['id', 'DESC']],
+      order: [
+        ['id', 'DESC']
+      ],
     });
     console.log(ultimoPartidario);
 
@@ -65,48 +81,125 @@ async function crearPartidario(req, res) {
 // Buscar todos los partidarios
 async function obtenerPartidarios(req, res) {
   try {
-    const partidarios = await Partidario.findAll( 
-      {
-        attributes: { exclude: ['foto'] },
-        include: [datosPartido,nacimiento,residencia],
-        order: [['id', 'DESC']]
-      } 
-      );
+    const partidarios = await Partidario.findAll({
+      attributes: {
+        exclude: ['foto']
+      },
+      include: [datosPartido, nacimiento, residencia],
+      order: [
+        ['id', 'DESC']
+      ]
+    });
 
     res.status(200).json(partidarios);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ mensaje: 'Error al obtener los partidarios' });
+    res.status(500).json({
+      mensaje: 'Error al obtener los partidarios'
+    });
+  }
+}
+
+// Buscar todos los partidarios
+async function obtenerPartidariosFiltro(req, res) {
+  try {
+    
+    let campo = req.body.campo;
+    let valor = req.body.valor;
+    console.log(campo);
+    console.log("333");
+    console.log(valor?"dd":"nada");
+    console.log("***************");
+    if (!campo || typeof campo !== 'string') {
+      return res.status(400).json({
+        mensaje: 'Campo de búsqueda no válido'
+      });
+    }
+    console.log("***************");
+    var partidarios = "";
+    if (!valor) {
+      partidarios = await Partidario.findAll({
+        attributes: {campo},
+        order: [
+          ['id', 'DESC']
+        ],
+        distinct: true // Agregamos esta opción para eliminar duplicados
+      });
+      console.log("**************333*");
+      res.status(200).json(partidarios);
+      
+    } else {
+      const partidarios = await Partidario.findAll({
+        attributes: {
+          include: [campo],
+          exclude: ['foto']
+        },
+        include: [datosPartido, nacimiento, residencia],
+        where: {
+          [campo]: {
+            // Utilizamos Sequelize.Op.ne para hacer una búsqueda que no sea nula (no vacía)
+            [Op.and]: [{
+                [Op.ne]: null
+              },
+              {
+                [Op.like]: `%${valor}%`
+              }
+            ]
+          }
+        },
+        order: [
+          ['id', 'DESC']
+        ],
+        distinct: true // Agregamos esta opción para eliminar duplicados
+      });
+      console.log("**************444*");
+      res.status(200).json(partidarios);
+    }
+    /*console.log("**************555*");
+    res.status(200).json(partidarios);*/
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      mensaje: 'Error al obtener los partidarios'
+    });
   }
 }
 
 // Buscar todos los partidarios
 async function obtenerPartidario(req, res) {
   try {
-    const  dni  = req.params.dni;
-    const partidario = await Partidario.findOne({ 
-       where:   {dni} ,
-       include: [datosPartido,nacimiento,residencia]
-      });
+    const dni = req.params.dni;
+    const partidario = await Partidario.findOne({
+      where: {
+        dni
+      },
+      include: [datosPartido, nacimiento, residencia]
+    });
     //nombres, apellidos, dni, celular, sexo, gradoinstruccion,ocupacion,profesion,email,estadocivil,facebook,twitter,tiktok
     res.status(200).json(partidario);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ mensaje: 'Error al obtener los partidarios' });
+    res.status(500).json({
+      mensaje: 'Error al obtener los partidarios'
+    });
   }
 }
 
 // Actualizar un partidario por su DNI
 async function actualizarPartidario(req, res) {
   try {
-    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const partidario_dni  =  req.params.dni;
-    const dni=partidario_dni;
+    const {
+      usuarioResponsable
+    } = req; // Obtener el nombre del usuario desde la solicitud
+    const partidario_dni = req.params.dni;
+    const dni = partidario_dni;
 
-    
+
     // Actualizar el partidario en la base de datos
     await Partidario.update(req.body, {
-      where: { dni },
+      where: {
+        dni
+      },
     });
 
     // Registrar el cambio en la tabla Cambio
@@ -116,61 +209,111 @@ async function actualizarPartidario(req, res) {
       partidario_dni: partidario_dni,
     });
 
-    res.status(200).json({ mensaje: 'Actualizado correctamente' });
+    res.status(200).json({
+      mensaje: 'Actualizado correctamente'
+    });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ mensaje: 'Error al actualizar el partidario' });
+    res.status(500).json({
+      mensaje: 'Error al actualizar el partidario'
+    });
   }
 }
 
 // Eliminar un partidario por su DNI
 async function eliminarPartidario(req, res) {
   try {
-    const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
-    const  dni  = req.params.dni;
+    const {
+      usuarioResponsable
+    } = req; // Obtener el nombre del usuario desde la solicitud
+    const dni = req.params.dni;
 
     // Eliminar registros relacionados en otras tablas
-    await Cambio.destroy({ where: { partidario_dni: dni } });
-    await claveSegura.destroy({ where: { partidario_dni: dni } });
-    await datosPartido.destroy({ where: { partidario_dni: dni } });
-    await nacimiento.destroy({ where: { partidario_dni: dni } });
-    await residencia.destroy({ where: { partidario_dni: dni } });
-    await usuario.destroy({ where: { partidario_dni: dni } });
+    await Cambio.destroy({
+      where: {
+        partidario_dni: dni
+      }
+    });
+    await claveSegura.destroy({
+      where: {
+        partidario_dni: dni
+      }
+    });
+    await datosPartido.destroy({
+      where: {
+        partidario_dni: dni
+      }
+    });
+    await nacimiento.destroy({
+      where: {
+        partidario_dni: dni
+      }
+    });
+    await residencia.destroy({
+      where: {
+        partidario_dni: dni
+      }
+    });
+    await usuario.destroy({
+      where: {
+        partidario_dni: dni
+      }
+    });
 
 
     // Eliminar el partidario de la base de datos
-    await Partidario.destroy({where: { dni }  });
+    await Partidario.destroy({
+      where: {
+        dni
+      }
+    });
 
-    res.status(200).json({ mensaje: 'Registro eliminado' });
+    res.status(200).json({
+      mensaje: 'Registro eliminado'
+    });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ mensaje: 'Error al eliminar el partidario' });
+    res.status(500).json({
+      mensaje: 'Error al eliminar el partidario'
+    });
   }
 }
 
 // Eliminar un partidario por su DNI
 async function cargarImagenPartidario(req, res) {
   try {
-    const imageBlob  = req.body.image;
+    const imageBlob = req.body.image;
     console.log("llego imagen");
     // Find the image record based on the 'dni' value
-    const image = await Partidario.findOne({ where: { dni: req.body.dni } });
+    const image = await Partidario.findOne({
+      where: {
+        dni: req.body.dni
+      }
+    });
     console.log("salio imagen");
     console.log(image);
-   
+
     if (image) {
       // Update the 'image_data' field with the new image data
-      await image.update({ foto: imageBlob  });
+      await image.update({
+        foto: imageBlob
+      });
 
-      res.status(200).json({ message: 'La imagen fue actualizada' });
+      res.status(200).json({
+        message: 'La imagen fue actualizada'
+      });
     } else {
-      res.status(404).json({ error: 'Imagen no encontrada' });
-    } 
+      res.status(404).json({
+        error: 'Imagen no encontrada'
+      });
+    }
 
   } catch (error) {
     console.log(error);
-    res.status(500).json({ mensaje: 'no se pudo cargar la imagen' });
-    
+    res.status(500).json({
+      mensaje: 'no se pudo cargar la imagen'
+    });
+
   }
 }
 
@@ -220,17 +363,21 @@ async function cargarImagenPartidario(req, res) {
 
 async function obtenerImagenPartidario(req, res) {
   try {
-    const  dni  = req.params.dni;
+    const dni = req.params.dni;
     console.log(dni);
-    const partidario = await Partidario.findOne({ 
-      attributes: ['foto'] ,
-      where:   {dni}
+    const partidario = await Partidario.findOne({
+      attributes: ['foto'],
+      where: {
+        dni
+      }
     });
     //nombres, apellidos, dni, celular, sexo, gradoinstruccion,ocupacion,profesion,email,estadocivil,facebook,twitter,tiktok
     res.status(200).json(partidario);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ mensaje: 'Error al obtener los partidarios' });
+    res.status(500).json({
+      mensaje: 'Error al obtener los partidarios'
+    });
   }
 }
 
@@ -241,6 +388,7 @@ module.exports = {
   crearPartidario: [verificarToken, crearPartidario],
   obtenerPartidarios: [verificarToken, obtenerPartidarios],
   obtenerPartidario: [verificarToken, obtenerPartidario],
+  obtenerPartidariosFiltro: [verificarToken, obtenerPartidariosFiltro],
   actualizarPartidario: [verificarToken, actualizarPartidario],
   cargarImagenPartidario: [verificarToken, cargarImagenPartidario],
   obtenerImagenPartidario: [verificarToken, obtenerImagenPartidario],

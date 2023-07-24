@@ -11,6 +11,8 @@ router.get('/partidario/dni/:dni', partidarioController.obtenerPartidario);
 // Ruta para obtener un partidario
 router.get('/partidario/imagen/:dni', partidarioController.obtenerImagenPartidario);
 
+// Ruta para obtener un campo de partidario por filtro
+router.post('/partidario/filtro', partidarioController.obtenerPartidariosFiltro);
 
 // Ruta para obtener todos los partidarios
 router.get('/partidario', partidarioController.obtenerPartidarios);
