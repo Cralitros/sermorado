@@ -88,6 +88,43 @@ async function obtenerResidencias(req, res) {
   }
 }
 
+// Obtener todos los registros de residenciapor filtro
+async function obtenerResidenciasFiltro(req, res) {
+
+    let campo = req.body.campo;
+    let valor = req.body.valor;
+    if (!campo || typeof campo !== 'string') {
+      return res.status(400).json({
+        mensaje: 'Campo de búsqueda no válido'
+      });
+    }
+    var residencia = "";
+    if (!valor) {
+      residencia = await Residencia.findAll({
+        attributes: [campo],
+        group: [campo],
+        order: [
+          ['id', 'DESC']
+        ],
+        raw: true, 
+        distinct: true // Agregamos esta opción para eliminar duplicados
+      });
+      res.status(200).json(residencia);
+      
+    } else {
+      residencia = await Residencia.findAll({
+        attributes: [campo],
+        group: [campo],
+        order: [
+          ['id', 'DESC']
+        ],
+        raw: true, 
+        distinct: true // Agregamos esta opción para eliminar duplicados
+      });
+      res.status(200).json(residencia);
+    }
+}
+
 // Obtener todos los nacimiento por dni
 async function obtenerresidenciaDNI(req, res) {
   try {
@@ -108,4 +145,5 @@ module.exports = {
   eliminarResidencia: [verificarToken, eliminarResidencia],
   obtenerResidencias: [verificarToken, obtenerResidencias],
   obtenerresidenciaDNI: [verificarToken, obtenerresidenciaDNI],
+  obtenerResidenciasFiltro:[verificarToken,obtenerResidenciasFiltro]
 };

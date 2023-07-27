@@ -99,10 +99,48 @@ async function obtenernacimientoDNI(req, res) {
     res.status(500).json({ mensaje: 'Error al obtener los datos de partido' });
   }
 }
+
+// Obtener todos los registros de residenciapor filtro
+async function obtenerNacimientosFiltro(req, res) {
+
+  let campo = req.body.campo;
+  let valor = req.body.valor;
+  if (!campo || typeof campo !== 'string') {
+    return res.status(400).json({
+      mensaje: 'Campo de búsqueda no válido'
+    });
+  }
+  var nacimiento = "";
+  if (!valor) {
+    nacimiento = await Nacimiento.findAll({
+      attributes: [campo],
+      group: [campo],
+      order: [
+        ['id', 'DESC']
+      ],
+      raw: true, 
+      distinct: true // Agregamos esta opción para eliminar duplicados
+    });
+    res.status(200).json(nacimiento);
+    
+  } else {
+    nacimiento = await Nacimiento.findAll({
+      attributes: [campo],
+      group: [campo],
+      order: [
+        ['id', 'DESC']
+      ],
+      raw: true, 
+      distinct: true // Agregamos esta opción para eliminar duplicados
+    });
+    res.status(200).json(nacimiento);
+  }
+}
 module.exports = {
   crearNacimiento: [verificarToken, crearNacimiento],
   actualizarNacimiento: [verificarToken, actualizarNacimiento],
   eliminarNacimiento: [verificarToken, eliminarNacimiento],
   obtenerNacimientos: [verificarToken, obtenerNacimientos],
   obtenernacimientoDNI:[verificarToken, obtenernacimientoDNI],
+  obtenerNacimientosFiltro:[verificarToken,obtenerNacimientosFiltro]
 };

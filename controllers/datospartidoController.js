@@ -102,10 +102,47 @@ async function obtenerDatosPartidoDNI(req, res) {
   }
 }
 
+async function obtenerDatosPartidoFiltro(req, res) {
+
+  let campo = req.body.campo;
+  let valor = req.body.valor;
+  if (!campo || typeof campo !== 'string') {
+    return res.status(400).json({
+      mensaje: 'Campo de búsqueda no válido'
+    });
+  }
+  var datospartido = "";
+  if (!valor) {
+    datospartido = await DatosPartido.findAll({
+      attributes: [campo],
+      group: [campo],
+      order: [
+        ['id', 'DESC']
+      ],
+      raw: true, 
+      distinct: true // Agregamos esta opción para eliminar duplicados
+    });
+    res.status(200).json(datospartido);
+    
+  } else {
+    datospartido = await DatosPartido.findAll({
+      attributes: [campo],
+      group: [campo],
+      order: [
+        ['id', 'DESC']
+      ],
+      raw: true, 
+      distinct: true // Agregamos esta opción para eliminar duplicados
+    });
+    res.status(200).json(datospartido);
+  }
+}
+
 module.exports = {
   crearDatosPartido: [verificarToken, crearDatosPartido],
   actualizarDatosPartido: [verificarToken, actualizarDatosPartido],
   eliminarDatosPartido: [verificarToken, eliminarDatosPartido],
   obtenerDatosPartido: [verificarToken, obtenerDatosPartido],
   obtenerDatosPartidoDNI:[verificarToken, obtenerDatosPartidoDNI],
+  obtenerDatosPartidoFiltro:[verificarToken,obtenerDatosPartidoFiltro]
 };

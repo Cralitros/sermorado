@@ -5,6 +5,8 @@ const nacimientoController = require('../controllers/nacimientoController');
 // Ruta para crear un partidario
 router.post('/nacimiento', nacimientoController.crearNacimiento);
 
+router.post('/nacimiento/filtro', nacimientoController.obtenerNacimientosFiltro);
+
 // Ruta para obtener todos los partidarios
 router.get('/nacimiento', nacimientoController.obtenerNacimientos);
 //obtenernacimientoDNI

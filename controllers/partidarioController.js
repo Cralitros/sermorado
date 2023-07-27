@@ -106,16 +106,11 @@ async function obtenerPartidariosFiltro(req, res) {
     
     let campo = req.body.campo;
     let valor = req.body.valor;
-    console.log(campo);
-    console.log("333");
-    console.log(valor?"dd":"nada");
-    console.log("***************");
     if (!campo || typeof campo !== 'string') {
       return res.status(400).json({
         mensaje: 'Campo de búsqueda no válido'
       });
     }
-    console.log("***************");
     var partidarios = "";
     if (!valor) {
       partidarios = await Partidario.findAll({
@@ -127,9 +122,6 @@ async function obtenerPartidariosFiltro(req, res) {
         raw: true, 
         distinct: true // Agregamos esta opción para eliminar duplicados
       });
-      console.log(partidarios);
-      console.log("**************333*");
-      
       res.status(200).json(partidarios);
       
     } else {
@@ -156,7 +148,6 @@ async function obtenerPartidariosFiltro(req, res) {
         ],
         distinct: true // Agregamos esta opción para eliminar duplicados
       });
-      console.log("**************444*");
       res.status(200).json(partidarios);
     }
     /*console.log("**************555*");

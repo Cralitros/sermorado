@@ -5,6 +5,8 @@ const residenciaController = require('../controllers/residenciaController');
 // Ruta para crear un partidario
 router.post('/residencia', residenciaController.crearResidencia);
 
+router.post('/residencia/filtro', residenciaController.obtenerResidenciasFiltro);
+
 // Ruta para obtener todos los partidarios
 router.get('/residencia', residenciaController.obtenerResidencias);
 

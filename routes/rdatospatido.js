@@ -5,6 +5,8 @@ const dataPartidoController = require('../controllers/datospartidoController');
 // Ruta para crear un partidario
 router.post('/datapartido', dataPartidoController.crearDatosPartido);
 
+router.post('/datapartido/filtro', dataPartidoController.obtenerDatosPartidoFiltro);
+
 // Ruta para obtener todos los partidarios
 router.get('/datapartido', dataPartidoController.obtenerDatosPartido);
 
