@@ -44,8 +44,8 @@ async function iniciarSesion(req, res) {
     }
 
     // Generar el token de autenticación
-    const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '5m' });
-    const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, REFRESH_SECRET_KEY, {expiresIn: '1h' });
+    const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '2m' });
+    const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, REFRESH_SECRET_KEY, {expiresIn: '2m' });
 
     res.status(200).json({
       token: token,
@@ -85,8 +85,8 @@ async function refrescarTokenSesion(req, res) {
     }
 
     // Generar un nuevo par de tokens
-    const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '60' });
-    const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario }, REFRESH_SECRET_KEY, { expiresIn: '60' });
+    const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '2m' });
+    const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario }, REFRESH_SECRET_KEY, { expiresIn: '2m' });
 
     // Actualizar el token de refresco en la base de datos (ejemplo)
     // savedRefreshToken = newRefreshToken;
@@ -316,6 +316,6 @@ module.exports = {
   eliminarUsuario: [verificarToken, verificarAdmin, eliminarUsuario],
   obtenerUsuarios: [verificarToken, verificarAdmin, obtenerUsuarios],
   obtenerUsuario: [verificarToken, obtenerUsuario],
-  refrescarTokenSesion:[verificarToken,refrescarTokenSesion],
+  refrescarTokenSesion,
   iniciarSesion,
 };
