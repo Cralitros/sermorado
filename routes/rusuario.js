@@ -9,6 +9,8 @@ router.post('/usuario/registro', usuarioController.crearUsuario);
 // Ruta para iniciar sesión
 router.post('/usuario/login', usuarioController.iniciarSesion);
 
+router.post('/usuario/refreshtoken', usuarioController.refrescarTokenSesion);
+
 // Ruta para obtener todos los usuarios (requiere autenticación y permisos de administrador)
 router.get('/usuario', usuarioController.obtenerUsuarios);
 

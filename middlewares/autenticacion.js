@@ -18,7 +18,7 @@ function verificarToken(req, res, next) {
     next();
   } catch (error) {
     console.error(error);
-    res.status(401).json({ mensaje: 'Token de autenticación inválido.' });
+    res.status(401).json({ mensaje: 'Token de autenticación inválido.',dato:0 });
   }
 }
 
