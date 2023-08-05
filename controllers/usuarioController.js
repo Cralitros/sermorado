@@ -45,7 +45,7 @@ async function iniciarSesion(req, res) {
 
     // Generar el token de autenticación
     const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '2m' });
-    const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, REFRESH_SECRET_KEY, {expiresIn: '2m' });
+    const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, REFRESH_SECRET_KEY, {expiresIn: '1h' });
 
     res.status(200).json({
       token: token,
@@ -62,7 +62,7 @@ async function iniciarSesion(req, res) {
 }
 async function refrescarTokenSesion(req, res) {
   const usuario  = req.body.usuario;
-  const refreshToken = req.body.refreshToken;
+  //const refreshToken = req.body.refreshToken;
 
   console.log("inicio sesion");
   console.log(req.body);
@@ -78,15 +78,23 @@ async function refrescarTokenSesion(req, res) {
       mensaje: 'El usuario no existe'
     });
   }
-  
-  jwt.verify(refreshToken, REFRESH_SECRET_KEY, (err, user) => {
+  const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '2m' });
+  const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario }, REFRESH_SECRET_KEY, { expiresIn: '1h' });
+
+  res.json({
+    token: token,
+    refresh: refresh,
+    dni: usuarioExistente.partidario_dni,
+    rol: usuarioExistente.rol
+  });
+  /*jwt.verify(refreshToken, REFRESH_SECRET_KEY, (err, user) => {
     if (err) {
       return res.sendStatus(403); // El token de refresco es inválido
     }
 
     // Generar un nuevo par de tokens
     const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '2m' });
-    const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario }, REFRESH_SECRET_KEY, { expiresIn: '2m' });
+    const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario }, REFRESH_SECRET_KEY, { expiresIn: '1h' });
 
     // Actualizar el token de refresco en la base de datos (ejemplo)
     // savedRefreshToken = newRefreshToken;
@@ -97,7 +105,7 @@ async function refrescarTokenSesion(req, res) {
       dni: usuarioExistente.partidario_dni,
       rol: usuarioExistente.rol
     });
-  });
+  });*/
 }
 
 // Crear un usuario
