@@ -61,51 +61,43 @@ async function iniciarSesion(req, res) {
   }
 }
 async function refrescarTokenSesion(req, res) {
-  const usuario  = req.body.usuario;
-  //const refreshToken = req.body.refreshToken;
-
-  console.log("inicio sesion");
-  console.log(req.body);
-  // Verificar si el usuario existe
-  const usuarioExistente = await Usuario.findOne({
-    where: {
-      usuario
-    }
-  });
-  console.log(usuarioExistente);
-  if (!usuarioExistente) {
-    return res.status(404).json({
-      mensaje: 'El usuario no existe'
+  try{
+    const usuario  = req.body.usuario;
+    const refreshToken = req.body.refreshToken;
+  
+    let vigenteTkRefresh=jwt.verify(refreshToken,REFRESH_SECRET_KEY);
+    // Verificar si el usuario existe
+    const usuarioExistente = await Usuario.findOne({
+      where: {
+        usuario
+      }
     });
-  }
-  const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '2m' });
-  const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario }, REFRESH_SECRET_KEY, { expiresIn: '1h' });
-
-  res.json({
-    token: token,
-    refresh: refresh,
-    dni: usuarioExistente.partidario_dni,
-    rol: usuarioExistente.rol
-  });
-  /*jwt.verify(refreshToken, REFRESH_SECRET_KEY, (err, user) => {
-    if (err) {
-      return res.sendStatus(403); // El token de refresco es inválido
+    
+    if (!usuarioExistente) {
+      return res.status(404).json({
+        mensaje: 'El usuario no existe'
+      });
+    }else if(!vigenteTkRefresh){
+      return res.status(404).json({
+        mensaje: 'token refresh vencido'
+      });
     }
-
-    // Generar un nuevo par de tokens
     const token = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario}, SECRET_KEY, {expiresIn: '2m' });
     const refresh = jwt.sign({id: usuarioExistente.id,usuario: usuarioExistente.usuario }, REFRESH_SECRET_KEY, { expiresIn: '1h' });
-
-    // Actualizar el token de refresco en la base de datos (ejemplo)
-    // savedRefreshToken = newRefreshToken;
-
-    res.json({
+  
+    res.status(201).json({
       token: token,
       refresh: refresh,
       dni: usuarioExistente.partidario_dni,
       rol: usuarioExistente.rol
     });
-  });*/
+
+  }catch(error){
+    console.error(error);
+    res.status(500).json({
+      mensaje: 'Error en token'
+    });
+  }
 }
 
 // Crear un usuario
