@@ -1,8 +1,10 @@
 const {DataTypes} = require('sequelize');
 const sequelize = require('../db/database');
 const Pro = require('../modelo/provincia');
+const Nacimiento = require('../modelo/nacimiento');
+const Residencia = require('../modelo/residencia');
 
-const Distrito = sequelize.define('distrito', {
+const Distrito = sequelize.define('Distrito', {
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
@@ -27,5 +29,11 @@ const Distrito = sequelize.define('distrito', {
     createdAt: 'created_at', // Nombre de la columna para createdAt
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
+
+Nacimiento.belongsTo(Distrito, { foreignKey: 'distrito_id' });
+Distrito.hasOne(Nacimiento, { foreignKey: 'distrito_id'});
+
+Residencia.belongsTo(Distrito, { foreignKey: 'distrito_id' });
+Distrito.hasOne(Residencia, { foreignKey: 'distrito_id'});
 
 module.exports = Distrito;

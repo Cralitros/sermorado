@@ -1,7 +1,7 @@
 const {DataTypes} = require('sequelize');
 const sequelize = require('../db/database');
-const Partidario = require('./partidario');
-const Cambio = require('./cambio');
+const Partidario = require('../modelo/partidario');
+const Cambio = require('../modelo/cambio');
 
 const Residencia = sequelize.define('residencia', {
     id: {
@@ -10,7 +10,7 @@ const Residencia = sequelize.define('residencia', {
         autoIncrement: true,
         allowNull: false,
     },
-    departamento: {
+   /* departamento: {
         type: DataTypes.STRING(100),
         allowNull: true,
     },
@@ -21,7 +21,7 @@ const Residencia = sequelize.define('residencia', {
     distrito: {
         type: DataTypes.STRING(100),
         allowNull: true,
-    },
+    },*/
     direccion: {
         type: DataTypes.TEXT,
         allowNull: true,
@@ -29,11 +29,12 @@ const Residencia = sequelize.define('residencia', {
     referencia: {
         type: DataTypes.TEXT,
         allowNull: true,
-    },
+    }/*,
     partidario_dni: {
         type: DataTypes.STRING(8),
         allowNull: false,
-    },
+    },*/
+    
 }, {
     tableName: 'residencia',
     timestamps: true, // Agregar timestamps

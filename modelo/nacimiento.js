@@ -1,7 +1,7 @@
 const {DataTypes} = require('sequelize');
 const sequelize = require('../db/database');
-const Partidario = require('./partidario');
-const Cambio = require('./cambio');
+const Partidario = require('../modelo/partidario');
+const Cambio = require('../modelo/cambio');
 const Nacimiento = sequelize.define('nacimiento', {
     id: {
         type: DataTypes.INTEGER,
@@ -9,18 +9,11 @@ const Nacimiento = sequelize.define('nacimiento', {
         autoIncrement: true,
         allowNull: false
     },
-    departamento: {
+  
+   /* distrito: {
         type: DataTypes.STRING(45),
         allowNull: true,
-    },
-    provincia: {
-        type: DataTypes.STRING(45),
-        allowNull: true,
-    },
-    distrito: {
-        type: DataTypes.STRING(45),
-        allowNull: true,
-    },
+    },*/
     fecha: {
         type: DataTypes.STRING(45),
         allowNull: true,
@@ -29,6 +22,11 @@ const Nacimiento = sequelize.define('nacimiento', {
         type: DataTypes.STRING(8),
         allowNull: false,
     },
+    departamento_id:{
+        type: DataTypes.INTEGER,
+        allowNull: false,
+    }
+    
 }, {
     tableName: 'nacimiento',
     timestamps: true, // Agregar timestamps
