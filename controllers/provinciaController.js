@@ -1,6 +1,8 @@
 const Provincia = require('../modelo/provincia');
 const Departamento = require('../modelo/departamento');
 const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
+const Nacimiento = require('../modelo/nacimiento');
+const Residencia = require('../modelo/residencia');
 
 // Crear un registro de distrito
 async function crearProvincia(req, res) {
@@ -52,7 +54,7 @@ async function obtenerProvincia(req, res) {
     //const provincia = await Provincia.findAll();
     console.log("obtener todo");
     //const provincia = await Provincia.findAll();
-    const provincia= await Provincia.findAll({ include: Departamento });
+    const provincia= await Provincia.findAll({ include: [Departamento,Nacimiento, Residencia] });
   
     res.status(200).json(provincia);
   } catch (error) {
@@ -65,7 +67,10 @@ async function obtenerProvinciaId(req, res) {
   try {
     const  id  = req.params.id;
     //const datosPartido = await DatosPartido.findAll();
-    const provincia = await Provincia.findOne({ where: { id } });
+    const provincia = await Provincia.findOne({ 
+      include: [Departamento,Nacimiento, Residencia],
+      where: { departamento_id:id }
+     });
 
     res.status(200).json(provincia);
   } catch (error) {
@@ -73,10 +78,31 @@ async function obtenerProvinciaId(req, res) {
     res.status(500).json({ mensaje: 'Error al obtener los datos de partido' });
   }
 }
+
+// Obtener todos los nacimiento por dni
+async function obtenerListaProvinciaId(req, res) {
+  try {
+    const  id  = req.params.id;
+    
+    console.log(id);
+    //const datosPartido = await DatosPartido.findAll();
+    const provincia = await Provincia.findAll({ 
+      include: [Departamento,Nacimiento, Residencia],
+      where: { departamento_id:id }
+     });
+
+    res.status(200).json(provincia);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: 'Error al obtener los datos de partido' });
+  }
+}
+
 module.exports = {
     crearProvincia: [verificarToken, crearProvincia],
     actualizarProvincia: [verificarToken, actualizarProvincia],
     eliminarProvincia: [verificarToken, eliminarProvincia],
     obtenerProvincia: [verificarToken, obtenerProvincia],
     obtenerProvinciaId:[verificarToken, obtenerProvinciaId],
+    obtenerListaProvinciaId:[verificarToken, obtenerListaProvinciaId],
 };

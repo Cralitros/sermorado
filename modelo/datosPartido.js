@@ -21,6 +21,18 @@ const DatosPartido = sequelize.define('datospartido', {
         type: DataTypes.STRING(45),
         allowNull: true,
     },
+    afiliado:{
+        type: DataTypes.STRING(45),
+        allowNull: true,
+    },
+    comite:{
+        type: DataTypes.STRING(45),
+        allowNull: true,
+    },
+    directivo:{
+        type: DataTypes.STRING(45),
+        allowNull: true,
+    },
     partidario_dni: {
         type: DataTypes.STRING(8),
         allowNull: false,

@@ -36,10 +36,10 @@ Distrito.belongsTo(Provincia, { foreignKey: 'provincia_id' });
 Provincia.hasMany(Distrito, { foreignKey: 'provincia_id' });
 
 Nacimiento.belongsTo(Provincia, { foreignKey: 'provincia_id' });
-Provincia.hasOne(Nacimiento, { foreignKey: 'provincia_id'});
+Provincia.hasMany(Nacimiento, { foreignKey: 'provincia_id'});
 
 Residencia.belongsTo(Provincia, { foreignKey: 'provincia_id' });
-Provincia.hasOne(Residencia, { foreignKey: 'provincia_id'});
+Provincia.hasMany(Residencia, { foreignKey: 'provincia_id'});
 
 //Provincia.hasMany(Distrito, { foreignKey: 'provincia_id', sourceKey: 'id' });
 module.exports = Provincia;

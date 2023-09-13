@@ -15,6 +15,7 @@ const {
 } = require('../middlewares/autenticacion');
 const Provincia = require('../modelo/provincia');
 const Usuario = require('../modelo/usuario');
+const Departamento = require('../modelo/departamento');
 
 // Crear un partidario
 async function crearPartidario(req, res) {
@@ -85,7 +86,15 @@ async function obtenerPartidarios(req, res) {
       attributes: {
         exclude: ['foto']
       },
-      include: [datosPartido, nacimiento, residencia],
+      include: [datosPartido, {
+        model: nacimiento,
+        include: [
+          {
+            model: Departamento,
+            attributes: ['id', 'departamento', 'valor']
+          },
+        ],
+      }, residencia],
       order: [
         ['id', 'DESC']
       ]
@@ -114,13 +123,15 @@ async function obtenerPartidariosFiltro(req, res) {
     var partidarios = "";
     if (!valor) {
       partidarios = await Partidario.findAll({
+        
         attributes: [campo],
         group: [campo],
         order: [
           ['id', 'DESC']
         ],
         raw: true, 
-        distinct: true // Agregamos esta opción para eliminar duplicados
+        distinct: true, // Agregamos esta opción para eliminar duplicados
+        
       });
       res.status(200).json(partidarios);
       
@@ -130,7 +141,18 @@ async function obtenerPartidariosFiltro(req, res) {
           include: [campo],
           exclude: ['foto']
         },
-        include: [datosPartido, nacimiento, residencia],
+        include: [
+          {datosPartido}, 
+          {
+            model: nacimiento,
+            include: [
+              {
+                model: Departamento,
+                attributes: ['id', 'departamento', 'valor']
+              },
+            ],
+          },
+          {residencia}],
         where: {
           [campo]: {
             // Utilizamos Sequelize.Op.ne para hacer una búsqueda que no sea nula (no vacía)
@@ -168,7 +190,15 @@ async function obtenerPartidario(req, res) {
       where: {
         dni
       },
-      include: [datosPartido, nacimiento, residencia]
+      include: [datosPartido,  {
+        model: nacimiento,
+        include: [
+          {
+            model: Departamento,
+            attributes: ['id', 'departamento', 'valor']
+          },
+        ],
+      }, residencia]
     });
     //nombres, apellidos, dni, celular, sexo, gradoinstruccion,ocupacion,profesion,email,estadocivil,facebook,twitter,tiktok
     res.status(200).json(partidario);
@@ -283,7 +313,16 @@ async function cargarImagenPartidario(req, res) {
     const image = await Partidario.findOne({
       where: {
         dni: req.body.dni
-      }
+      },
+      include:{
+        model: nacimiento,
+        include: [
+          {
+            model: Departamento,
+            attributes: ['id', 'departamento', 'valor']
+          },
+        ],
+      },
     });
     console.log("salio imagen");
     console.log(image);

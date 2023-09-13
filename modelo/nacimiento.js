@@ -34,6 +34,7 @@ const Nacimiento = sequelize.define('nacimiento', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
+
 // Definir la relación con la tabla 'partidario'
 /*Nacimiento.belongsTo(Partidario, {foreignKey: 'partidario_dni',targetKey: 'dni'});
 

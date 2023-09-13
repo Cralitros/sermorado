@@ -11,6 +11,9 @@ router.get('/provincia', provinciaController.obtenerProvincia);
 // Ruta para obtener todos los partidarios por dni
 router.get('/provincia/:id', provinciaController.obtenerProvinciaId);
 
+// Ruta para obtener todos los partidarios por dni
+router.get('/provincia/lista/:id', provinciaController.obtenerListaProvinciaId);
+
 // Ruta para actualizar un partidario por su DNI
 router.put('/provincia/:id', provinciaController.actualizarProvincia);
 

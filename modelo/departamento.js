@@ -32,10 +32,10 @@ Departamento.hasMany(Provincia, { foreignKey: 'departamento_id' });
 
 
 Nacimiento.belongsTo(Departamento, { foreignKey: 'departamento_id' });
-Departamento.hasOne(Nacimiento, { foreignKey: 'departamento_id'});
+Departamento.hasMany(Nacimiento, { foreignKey: 'departamento_id'});
 
 Residencia.belongsTo(Departamento, { foreignKey: 'departamento_id' });
-Departamento.hasOne(Residencia, { foreignKey: 'departamento_id'});
+Departamento.hasMany(Residencia, { foreignKey: 'departamento_id'});
 
 /*Nacimiento.belongsTo(Departamento, { foreignKey: 'departamento_nacimiento_id' });
 Departamento.hasMany(Nacimiento, { foreignKey: 'departamento_id' });*/

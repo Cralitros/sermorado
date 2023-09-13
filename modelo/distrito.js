@@ -31,9 +31,9 @@ const Distrito = sequelize.define('Distrito', {
 });
 
 Nacimiento.belongsTo(Distrito, { foreignKey: 'distrito_id' });
-Distrito.hasOne(Nacimiento, { foreignKey: 'distrito_id'});
+Distrito.hasMany(Nacimiento, { foreignKey: 'distrito_id'});
 
 Residencia.belongsTo(Distrito, { foreignKey: 'distrito_id' });
-Distrito.hasOne(Residencia, { foreignKey: 'distrito_id'});
+Distrito.hasMany(Residencia, { foreignKey: 'distrito_id'});
 
 module.exports = Distrito;

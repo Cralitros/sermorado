@@ -20,7 +20,7 @@ const rdistrito=require('./routes/rdistrito');
 const Modelos = require('./modelo/models');
 
 var corsOptions = {
-  origin: ["http://localhost:4200","https://intranetmorada.com/"]
+  origin: ["http://localhost:4200","https://democraciamorada.com/"]
 };
 
 
@@ -48,15 +48,15 @@ app.get("/server/", (req, res) => {
 });
 
 // Agregar las rutas
-app.use('/server/', rpartidario);
-app.use('/server/', rdatospatido);
-app.use('/server/', rnacimiento);
-app.use('/server/', rresidencia);
-app.use('/server/', rusuario);
-app.use('/server/', rclavesegura);
-app.use('/server/', rdepartamento);
-app.use('/server/', rprovincia);
-app.use('/server/', rdistrito);
+app.use('/server', rpartidario);
+app.use('/server', rdatospatido);
+app.use('/server', rnacimiento);
+app.use('/server', rresidencia);
+app.use('/server', rusuario);
+app.use('/server', rclavesegura);
+app.use('/server', rdepartamento);
+app.use('/server', rprovincia);
+app.use('/server', rdistrito);
 
 
 

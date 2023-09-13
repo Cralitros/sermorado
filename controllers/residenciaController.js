@@ -2,6 +2,9 @@ const Residencia = require('../modelo/residencia');
 const Cambio = require('../modelo/cambio');
 
 const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
+const Departamento = require('../modelo/departamento');
+const Provincia = require('../modelo/provincia');
+const Distrito = require('../modelo/distrito');
 
 // Crear un registro de residencia
 async function crearResidencia(req, res) {
@@ -16,7 +19,7 @@ async function crearResidencia(req, res) {
     await Cambio.create({
       tabla: 'residencia',
       accion: 'creacion',
-      partidario_dni: partidario_dni,
+      partidario_dni: req.body.partidario_dni,
     });
 
     res.status(201).json(residencia);
@@ -59,7 +62,7 @@ async function eliminarResidencia(req, res) {
 
     // Eliminar el registro de residencia de la base de datos
     await Residencia.destroy({
-      where: { partidario_dni },
+      where: { partidario_dni }
     });
 
     // Registrar el cambio en la tabla Cambio
@@ -79,8 +82,13 @@ async function eliminarResidencia(req, res) {
 // Obtener todos los registros de residencia
 async function obtenerResidencias(req, res) {
   try {
-    const residencias = await Residencia.findAll();
+    const residencias = await Residencia.findAll(
+      {
+        include: [ Departamento, Provincia,Distrito] 
+      }
+    );
 
+    console.log(residencias);
     res.status(200).json(residencias);
   } catch (error) {
     console.error(error);
@@ -107,7 +115,8 @@ async function obtenerResidenciasFiltro(req, res) {
           ['id', 'DESC']
         ],
         raw: true, 
-        distinct: true // Agregamos esta opción para eliminar duplicados
+        distinct: true, // Agregamos esta opción para eliminar duplicados
+        include: [ Departamento, Provincia,Distrito] 
       });
       res.status(200).json(residencia);
       
@@ -119,8 +128,10 @@ async function obtenerResidenciasFiltro(req, res) {
           ['id', 'DESC']
         ],
         raw: true, 
-        distinct: true // Agregamos esta opción para eliminar duplicados
+        distinct: true, // Agregamos esta opción para eliminar duplicados
+        include: [ Departamento, Provincia,Distrito] 
       });
+      console.log(residencia);
       res.status(200).json(residencia);
     }
 }
@@ -130,8 +141,14 @@ async function obtenerresidenciaDNI(req, res) {
   try {
     const  partidario_dni  = req.params.partidario_dni;
     //const datosPartido = await DatosPartido.findAll();
-    const datosPartido = await Residencia.findOne({ where: { partidario_dni } });
+    const datosPartido = await Residencia.findOne(
+      { 
+        where: { partidario_dni } ,
+        include: [ Departamento, Provincia,Distrito] 
+      }
+    );
 
+    console.log(datosPartido);
     res.status(200).json(datosPartido);
   } catch (error) {
     console.error(error);

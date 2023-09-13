@@ -1,12 +1,18 @@
-const Nacimiento = require('../modelo/nacimiento');
+const nacimiento = require('../modelo/nacimiento');
 const Cambio = require('../modelo/cambio');
 const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
+const Departamento = require('../modelo/departamento');
+const Provincia = require('../modelo/provincia');
+const Distrito = require('../modelo/distrito');
+const Nacimiento = require('../modelo/nacimiento');
 
 // Crear un registro de nacimiento
 async function crearNacimiento(req, res) {
   try {
     const { usuarioResponsable } = req; // Obtener el nombre del usuario desde la solicitud
 
+    console.log(req.body);
+    console.log(req.body.dni);
     // Crear el registro de nacimiento en la base de datos
     const nacimiento = await Nacimiento.create(req.body);
 
@@ -14,7 +20,7 @@ async function crearNacimiento(req, res) {
     await Cambio.create({
       tabla: 'nacimiento',
       accion: 'creacion',
-      partidario_dni: partidario_dni,
+      partidario_dni: req.body.partidario_dni,
     });
 
     res.status(201).json(nacimiento);
@@ -77,8 +83,10 @@ async function eliminarNacimiento(req, res) {
 // Obtener todos los registros de nacimiento
 async function obtenerNacimientos(req, res) {
   try {
-    const nacimientos = await Nacimiento.findAll();
-
+    const nacimientos = await Nacimiento.findAll(
+      {include: [ Departamento, Provincia,Distrito]}
+    );
+    console.log(nacimientos);
     res.status(200).json(nacimientos);
   } catch (error) {
     console.error(error);
@@ -91,8 +99,12 @@ async function obtenernacimientoDNI(req, res) {
   try {
     const  partidario_dni  = req.params.partidario_dni;
     //const datosPartido = await DatosPartido.findAll();
-    const datosPartido = await Nacimiento.findOne({ where: { partidario_dni } });
-
+    const datosPartido = await Nacimiento.findOne(
+      { 
+        where: { partidario_dni },
+        include: [ Departamento, Provincia,Distrito] 
+      });
+      console.log(datosPartido);
     res.status(200).json(datosPartido);
   } catch (error) {
     console.error(error);
@@ -119,7 +131,8 @@ async function obtenerNacimientosFiltro(req, res) {
         ['id', 'DESC']
       ],
       raw: true, 
-      distinct: true // Agregamos esta opción para eliminar duplicados
+      distinct: true,
+      include: [ Departamento, Provincia,Distrito]  // Agregamos esta opción para eliminar duplicados
     });
     res.status(200).json(nacimiento);
     
@@ -131,7 +144,8 @@ async function obtenerNacimientosFiltro(req, res) {
         ['id', 'DESC']
       ],
       raw: true, 
-      distinct: true // Agregamos esta opción para eliminar duplicados
+      distinct: true, // Agregamos esta opción para eliminar duplicados
+      include: [ Departamento, Provincia,Distrito] 
     });
     res.status(200).json(nacimiento);
   }
