@@ -16,6 +16,7 @@ const {
 const Provincia = require('../modelo/provincia');
 const Usuario = require('../modelo/usuario');
 const Departamento = require('../modelo/departamento');
+const Distrito = require('../modelo/distrito');
 
 // Crear un partidario
 async function crearPartidario(req, res) {
@@ -86,15 +87,43 @@ async function obtenerPartidarios(req, res) {
       attributes: {
         exclude: ['foto']
       },
-      include: [datosPartido, {
-        model: nacimiento,
-        include: [
-          {
-            model: Departamento,
-            attributes: ['id', 'departamento', 'valor']
-          },
-        ],
-      }, residencia],
+      include: [
+        datosPartido, 
+        {
+          model: nacimiento,
+          include: [
+            {
+              model: Departamento,
+              attributes: ['id', 'departamento', 'valor']
+            },
+            {
+              model: Provincia,
+              attributes: ['id', 'provincia', 'valor']
+            },
+            {
+              model: Distrito,
+              attributes: ['id', 'distrito', 'valor']
+            },
+          ],
+        }, 
+        {
+          model:residencia,
+          include: [
+            {
+              model: Departamento,
+              attributes: ['id', 'departamento', 'valor']
+            },
+            {
+              model: Provincia,
+              attributes: ['id', 'provincia', 'valor']
+            },
+            {
+              model: Distrito,
+              attributes: ['id', 'distrito', 'valor']
+            },
+          ],
+        }
+      ],
       order: [
         ['id', 'DESC']
       ]
@@ -150,9 +179,34 @@ async function obtenerPartidariosFiltro(req, res) {
                 model: Departamento,
                 attributes: ['id', 'departamento', 'valor']
               },
+              {
+                model: Provincia,
+                attributes: ['id', 'provincia', 'valor']
+              },
+              {
+                model: Distrito,
+                attributes: ['id', 'distrito', 'valor']
+              },
             ],
           },
-          {residencia}],
+          {
+            model:residencia,
+            include: [
+              {
+                model: Departamento,
+                attributes: ['id', 'departamento', 'valor']
+              },
+              {
+                model: Provincia,
+                attributes: ['id', 'provincia', 'valor']
+              },
+              {
+                model: Distrito,
+                attributes: ['id', 'distrito', 'valor']
+              },
+            ],
+          }
+        ],
         where: {
           [campo]: {
             // Utilizamos Sequelize.Op.ne para hacer una búsqueda que no sea nula (no vacía)
@@ -190,15 +244,43 @@ async function obtenerPartidario(req, res) {
       where: {
         dni
       },
-      include: [datosPartido,  {
-        model: nacimiento,
-        include: [
-          {
-            model: Departamento,
-            attributes: ['id', 'departamento', 'valor']
-          },
-        ],
-      }, residencia]
+      include: [
+        datosPartido,  
+        {
+          model: nacimiento,
+          include: [
+            {
+              model: Departamento,
+              attributes: ['id', 'departamento', 'valor']
+            },
+            {
+              model: Provincia,
+              attributes: ['id', 'provincia', 'valor']
+            },
+            {
+              model: Distrito,
+              attributes: ['id', 'distrito', 'valor']
+            },
+          ],
+        }, 
+        {
+          model:residencia,
+          include: [
+            {
+              model: Departamento,
+              attributes: ['id', 'departamento', 'valor']
+            },
+            {
+              model: Provincia,
+              attributes: ['id', 'provincia', 'valor']
+            },
+            {
+              model: Distrito,
+              attributes: ['id', 'distrito', 'valor']
+            },
+          ],
+        }
+      ]
     });
     //nombres, apellidos, dni, celular, sexo, gradoinstruccion,ocupacion,profesion,email,estadocivil,facebook,twitter,tiktok
     res.status(200).json(partidario);
@@ -314,15 +396,43 @@ async function cargarImagenPartidario(req, res) {
       where: {
         dni: req.body.dni
       },
-      include:{
-        model: nacimiento,
-        include: [
-          {
-            model: Departamento,
-            attributes: ['id', 'departamento', 'valor']
-          },
-        ],
-      },
+      include: [
+        datosPartido,  
+        {
+          model: nacimiento,
+          include: [
+            {
+              model: Departamento,
+              attributes: ['id', 'departamento', 'valor']
+            },
+            {
+              model: Provincia,
+              attributes: ['id', 'provincia', 'valor']
+            },
+            {
+              model: Distrito,
+              attributes: ['id', 'distrito', 'valor']
+            },
+          ],
+        }, 
+        {
+          model:residencia,
+          include: [
+            {
+              model: Departamento,
+              attributes: ['id', 'departamento', 'valor']
+            },
+            {
+              model: Provincia,
+              attributes: ['id', 'provincia', 'valor']
+            },
+            {
+              model: Distrito,
+              attributes: ['id', 'distrito', 'valor']
+            },
+          ],
+        }
+      ]
     });
     console.log("salio imagen");
     console.log(image);

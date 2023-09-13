@@ -84,7 +84,17 @@ async function eliminarNacimiento(req, res) {
 async function obtenerNacimientos(req, res) {
   try {
     const nacimientos = await Nacimiento.findAll(
-      {include: [ Departamento, Provincia,Distrito]}
+      {include: [
+        {
+          model: Departamento, // Objeto que representa el modelo Departamento
+        },
+        {
+          model: Provincia, // Objeto que representa el modelo Provincia
+        },
+        {
+          model: Distrito, // Objeto que representa el modelo Distrito
+        },
+      ],}
     );
     console.log(nacimientos);
     res.status(200).json(nacimientos);
@@ -102,7 +112,17 @@ async function obtenernacimientoDNI(req, res) {
     const datosPartido = await Nacimiento.findOne(
       { 
         where: { partidario_dni },
-        include: [ Departamento, Provincia,Distrito] 
+        include: [
+          {
+            model: Departamento, // Objeto que representa el modelo Departamento
+          },
+          {
+            model: Provincia, // Objeto que representa el modelo Provincia
+          },
+          {
+            model: Distrito, // Objeto que representa el modelo Distrito
+          },
+        ], 
       });
       console.log(datosPartido);
     res.status(200).json(datosPartido);
@@ -132,7 +152,17 @@ async function obtenerNacimientosFiltro(req, res) {
       ],
       raw: true, 
       distinct: true,
-      include: [ Departamento, Provincia,Distrito]  // Agregamos esta opción para eliminar duplicados
+      include: [
+        {
+          model: Departamento, // Objeto que representa el modelo Departamento
+        },
+        {
+          model: Provincia, // Objeto que representa el modelo Provincia
+        },
+        {
+          model: Distrito, // Objeto que representa el modelo Distrito
+        },
+      ],  // Agregamos esta opción para eliminar duplicados
     });
     res.status(200).json(nacimiento);
     
@@ -145,7 +175,17 @@ async function obtenerNacimientosFiltro(req, res) {
       ],
       raw: true, 
       distinct: true, // Agregamos esta opción para eliminar duplicados
-      include: [ Departamento, Provincia,Distrito] 
+      include: [
+        {
+          model: Departamento, // Objeto que representa el modelo Departamento
+        },
+        {
+          model: Provincia, // Objeto que representa el modelo Provincia
+        },
+        {
+          model: Distrito, // Objeto que representa el modelo Distrito
+        },
+      ],
     });
     res.status(200).json(nacimiento);
   }
