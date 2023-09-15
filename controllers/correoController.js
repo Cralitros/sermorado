@@ -1,15 +1,28 @@
 const { verificarToken, verificarAdmin } = require('../middlewares/autenticacion');
 const nodemailer =require('nodemailer');
+const characters = "0123456789abcdefghijklmnopqrstuvwxyz";
+
+async function generateRandomCode(size) {
+  const code = "";
+  for (let i = 0; i < size; i++) {
+    code += characters[Math.floor(Math.random() * characters.length)];
+  }
+  return code;
+}
 
 async function enviarCorreo(req, res) {
+    //let codigo=generateRandomCode(10);
+
     let body=req.body;
 
     let config=nodemailer.createTransport({
         host:"smtp.gmail.com",
         port:587,
         auth:{
-            user:'dbjahbvb+plusaddress@bh8912.banahosting.com',
-            pass:"glB9TOh9!Nv0.7"
+            //user:'secretaria@democraciamorada.com',
+           // pass:"!Morado2024"
+            user:'cahugonzales@gmail.com',
+            pass:"vniwukmhmahoxhmm"
         }
     });
 
