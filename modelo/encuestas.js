@@ -1,0 +1,37 @@
+const {DataTypes} = require('sequelize');
+const sequelize = require('../db/database');
+
+
+const Encuesta = sequelize.define('Encuesta', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+        allowNull: false
+    },
+    nombre: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+    },
+    preguntas: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+       
+    },
+    fechaultima:{
+        type: DataTypes.DATE,
+        allowNull: true,
+    },
+    activo:{
+        type: DataTypes.BOOLEAN,
+        allowNull: true,
+    }
+}, {
+    tableName: 'encuesta',
+    timestamps: true, // Agregar timestamps
+    createdAt: 'created_at', // Nombre de la columna para createdAt
+    updatedAt: 'updated_at', // Nombre de la columna para updatedAt
+});
+
+
+module.exports = Encuesta;
