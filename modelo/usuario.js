@@ -2,6 +2,7 @@ const {DataTypes} = require('sequelize');
 const sequelize = require('../db/database');
 const Partidario = require('./partidario');
 const Cambio = require('./cambio');
+const resEncuesta = require('../modelo/resEncuesta');
 
 const Usuario = sequelize.define('usuario', {
   id: {
@@ -32,7 +33,6 @@ const Usuario = sequelize.define('usuario', {
   createdAt: 'created_at', // Nombre de la columna para createdAt
   updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
-
 
 
 /*Usuario.addHook('afterCreate', async (usuario, options) => {

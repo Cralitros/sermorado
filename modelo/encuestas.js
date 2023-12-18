@@ -1,6 +1,6 @@
 const {DataTypes} = require('sequelize');
 const sequelize = require('../db/database');
-
+const resEncuesta = require('../modelo/resEncuesta');
 
 const Encuesta = sequelize.define('Encuesta', {
     id: {
@@ -33,5 +33,7 @@ const Encuesta = sequelize.define('Encuesta', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
+resEncuesta.belongsTo(Encuesta, { foreignKey: 'encuesta_id' });
+Encuesta.hasMany(resEncuesta, { foreignKey: 'encuesta_id' });
 
 module.exports = Encuesta;

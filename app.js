@@ -19,6 +19,8 @@ const rdistrito=require('./routes/rdistrito');
 const rcorreo=require('./routes/rcorreo');
 const rencuesta=require('./routes/rencuesta');
 
+const rresencuesta=require('./routes/rresencuesta');
+
 
 const Modelos = require('./modelo/models');
 
@@ -62,6 +64,7 @@ app.use('/server', rprovincia);
 app.use('/server', rdistrito);
 app.use('/server', rcorreo);
 app.use('/server', rencuesta);
+app.use('/server', rresencuesta);
 
 
 

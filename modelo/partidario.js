@@ -6,7 +6,7 @@ const claveSegura = require('../modelo/claveSegura');
 const datosPartido = require('../modelo/datosPartido');
 const nacimiento = require('../modelo/nacimiento');
 const residencia = require('../modelo/residencia');
-
+const resEncuesta = require('../modelo/resEncuesta');
 
 
 const Partidario = sequelize.define('partidario', {
@@ -120,5 +120,8 @@ Partidario.hasMany(nacimiento, { foreignKey: 'partidario_dni' });
 
 residencia.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
 Partidario.hasMany(residencia, { foreignKey: 'partidario_dni' });
+
+resEncuesta.belongsTo(Partidario, { foreignKey: 'partidario_dni' });
+Partidario.hasMany(resEncuesta, { foreignKey: 'partidario_dni' });
 
 module.exports = Partidario;
