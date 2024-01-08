@@ -2,6 +2,7 @@ const {
     verificarToken,
     verificarAdmin
 } = require('../middlewares/autenticacion');
+const Encuesta = require('../modelo/encuestas');
 const ResEncuesta = require('../modelo/resEncuesta');
 
 
@@ -25,6 +26,7 @@ async function obtenerRespuestaEncuesta(req, res) {
     try {
         console.log("ingreso");
         const resencuesta = await ResEncuesta.findAll({
+            include: [Encuesta],
             order: [
                 ['created_at', 'DESC']
             ]
@@ -46,7 +48,8 @@ async function obtenerRespuestaEncuestaId(req, res) {
     try {
         const encuesta_id = req.params.id;
         //const datosPartido = await DatosPartido.findAll();
-        const resencuesta = await ResEncuesta.findOne({
+        const resencuesta = await ResEncuesta.findAll({
+            include: [Encuesta],
             where: {
                 encuesta_id
             }
@@ -67,6 +70,7 @@ async function obtenerRespuestaEncuestaDni(req, res) {
         const partidario_dni = req.params.dni;
         //const datosPartido = await DatosPartido.findAll();
         const resencuesta = await ResEncuesta.findOne({
+            include: [Encuesta],
             where: {
                 partidario_dni
             }
@@ -87,6 +91,7 @@ async function obtenerRespuestaEncuestaDniID(req, res) {
         const partidario_dni = req.params.dni;
         //const datosPartido = await DatosPartido.findAll();
         const resencuesta = await ResEncuesta.findOne({
+            include: [Encuesta],
             where: {
                 encuesta_id,
                 partidario_dni
