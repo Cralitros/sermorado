@@ -33,7 +33,7 @@ const Encuesta = sequelize.define('Encuesta', {
     updatedAt: 'updated_at', // Nombre de la columna para updatedAt
 });
 
-resEncuesta.belongsTo(Encuesta, { foreignKey: 'encuesta_id' });
-Encuesta.hasMany(resEncuesta, { foreignKey: 'encuesta_id' });
+resEncuesta.belongsTo(Encuesta, { foreignKey: 'encuesta_id', onDelete: 'CASCADE', onUpdate: 'CASCADE'  });
+Encuesta.hasMany(resEncuesta, { foreignKey: 'encuesta_id', onDelete: 'CASCADE', onUpdate: 'CASCADE' });
 
 module.exports = Encuesta;

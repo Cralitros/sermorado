@@ -7,9 +7,14 @@ const ClaveSegura = sequelize.define('claveSegura', {
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
+        autoIncrement: true,
         allowNull: false,
     },
     PIN: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+    },
+    token: {
         type: DataTypes.TEXT,
         allowNull: true,
     },

@@ -21,8 +21,8 @@ async function enviarCorreo(req, res) {
         auth:{
             //user:'secretaria@democraciamorada.com',
            // pass:"!Morado2024"
-            user:'secretaria@democraciamorada.com',
-            pass:"owitmzqkmxpfyraf"
+            user:'cahugonzales@gmail.com',
+            pass:"avsqqlzeexfqtlha"
         }
     });
 
